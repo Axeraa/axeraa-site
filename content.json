@@ -1,0 +1,33 @@
+{
+  "defaultLang": "ja",
+  "name": "Axera",
+  "intro": {
+    "ja": "コードを書いて、音楽を作って、Linuxの環境を自分好みに整えています。",
+    "en": "I write code, make music, and keep my Linux setup just the way I like it."
+  },
+  "labels": {
+    "projects": { "ja": "プロジェクト", "en": "Projects" },
+    "music": { "ja": "音楽", "en": "Music" },
+    "setup": { "ja": "使用環境", "en": "Setup" },
+    "links": { "ja": "リンク", "en": "Elsewhere" }
+  },
+  "projects": [],
+  "music": {
+    "text": {
+      "ja": "リリースした曲はSpotifyで聴けます。",
+      "en": "My releases are on Spotify."
+    },
+    "url": "https://open.spotify.com/artist/4hV3qdMrtKv8yiDNFiE4Yt",
+    "linkText": { "ja": "Spotifyで聴く", "en": "Listen on Spotify" },
+    "releases": []
+  },
+  "setup": [
+    { "label": { "ja": "ディストロ", "en": "Distro" }, "value": "CachyOS" },
+    { "label": { "ja": "デスクトップ", "en": "Desktop" }, "value": "KDE Plasma" }
+  ],
+  "links": [
+    { "name": "Spotify", "url": "https://open.spotify.com/artist/4hV3qdMrtKv8yiDNFiE4Yt", "copy": "", "note": { "ja": "", "en": "" } },
+    { "name": "Discord", "url": "", "copy": ".axera", "note": { "ja": "", "en": "" } }
+  ],
+  "footer": { "ja": "© 2026 Axera", "en": "© 2026 Axera" }
+}
