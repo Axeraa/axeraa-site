@@ -1,19 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Axera</title>
-<meta name="claude:search" content="A dark, techy personal hub page for Axera, built to look like a tiled Linux desktop with a terminal and a music player. Visitors read about programming, music and Linux, browse projects, see the desktop setup and find links. Similar to a developer portfolio or a link-in-bio page styled like a riced window manager.">
+<meta name="claude:search" content="A dark, techy personal hub page for Axera, built to look like a tiled Linux desktop with a terminal and a music player. Visitors read about programming, music and Linux, browse projects, see the desktop setup and find links, in Japanese by default with a switch to English. Similar to a developer portfolio or a link-in-bio page styled like a riced window manager.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* Plan: one night palette in both themes. Deep blue ground, steel panels, warm pink accent, lilac + mint only inside "windows". Chakra Petch titles, Plex Sans body, JetBrains Mono only for things that are really code. */
-:root{color-scheme:dark;--bg:#0f1a2b;--panel:#172438;--line:#26364f;--ink:#e6ecf5;--mute:#93a1b8;--acc:#ff7a90;--lil:#b9a7ff;--mint:#8fe3c7;--head:"Chakra Petch",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+:root{color-scheme:dark;--bg:#0f1a2b;--panel:#172438;--line:#26364f;--ink:#e6ecf5;--mute:#93a1b8;--acc:#ff7a90;--lil:#b9a7ff;--mint:#8fe3c7;--head:"Chakra Petch","Noto Sans JP",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans","Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+:lang(ja) body{line-height:1.75}
+:lang(ja) h1,:lang(ja) h2,:lang(ja) h3,:lang(ja) p{word-break:auto-phrase;line-break:strict}
 h1,h2,h3{font-family:var(--head);line-height:1.05;margin:0}
 h2{font-size:clamp(30px,4.5vw,44px);margin-bottom:12px}
 a{color:inherit}
@@ -37,19 +39,22 @@ section{padding:clamp(56px,8vw,96px) 0}
 .ws a:hover,.ws a.on{color:var(--ink);background:var(--panel)}
 .ws a.on b{background:var(--acc);color:#1a0d12}
 .clock{font-family:var(--mono);font-size:13px;color:var(--mute)}
+.lang{min-height:40px;min-width:44px;padding:0 12px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 13px var(--head);cursor:pointer}
+.lang:hover{border-color:var(--acc);color:var(--acc)}
 @media(max-width:720px){.ws a span{display:none}.clock{display:none}.ws{margin-inline:auto 0}}
 </style>
 <header class="bar">
   <div class="wrap">
     <a class="logo" href="#home">axera</a>
     <nav class="ws" aria-label="Sections">
-      <a href="#home" class="on"><b>1</b><span>Home</span></a>
-      <a href="#projects"><b>2</b><span>Projects</span></a>
-      <a href="#music"><b>3</b><span>Music</span></a>
-      <a href="#setup"><b>4</b><span>Setup</span></a>
-      <a href="#links"><b>5</b><span>Links</span></a>
+      <a href="#home" class="on"><b>1</b><span data-i18n="nav_home">Home</span></a>
+      <a href="#projects"><b>2</b><span data-i18n="nav_projects">Projects</span></a>
+      <a href="#music"><b>3</b><span data-i18n="nav_music">Music</span></a>
+      <a href="#setup"><b>4</b><span data-i18n="nav_setup">Setup</span></a>
+      <a href="#links"><b>5</b><span data-i18n="nav_links">Links</span></a>
     </nav>
     <span class="clock" id="clock" aria-hidden="true"></span>
+    <button class="lang" id="lang" type="button" lang="en" aria-label="Switch to English">EN</button>
   </div>
 </header>
 
@@ -57,7 +62,9 @@ section{padding:clamp(56px,8vw,96px) 0}
 .hero{padding:clamp(40px,6vw,72px) 0 clamp(56px,8vw,96px);background:radial-gradient(1200px 500px at 85% 10%,#1d2f4d 0,transparent 70%)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,64px);align-items:center}
 .hero h1{font-size:clamp(64px,11vw,132px);letter-spacing:-.02em}
-.hero p{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:34ch;margin:20px 0 28px}
+.hero p{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:34ch;}
+:lang(ja) .hero p{max-width:21em}
+.hero p{margin:20px 0 28px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:8px;font-weight:600;text-decoration:none;border:1px solid var(--line)}
 .btn.main{background:var(--acc);border-color:var(--acc);color:#1a0d12}
@@ -92,10 +99,10 @@ section{padding:clamp(56px,8vw,96px) 0}
   <div class="wrap">
     <div>
       <h1>Axera</h1>
-      <p>I write code, make music, and keep my Linux setup just the way I like it.</p>
+      <p data-i18n="hero">I write code, make music, and keep my Linux setup just the way I like it.</p>
       <div class="cta">
-        <a class="btn main" href="#projects">See my projects</a>
-        <a class="btn" href="#links">Find me online</a>
+        <a class="btn main" href="#projects" data-i18n="cta_proj">See my projects</a>
+        <a class="btn" href="#links" data-i18n="cta_links">Find me online</a>
       </div>
     </div>
 
@@ -118,7 +125,7 @@ programming  music  linux
       <div class="win" id="playerWin">
         <div class="tb"><span>player</span><span class="dots"><i></i><i></i><i></i></span></div>
         <div class="player">
-          <div class="np"><div class="art"></div><div><h3>Now playing</h3><small>Axera on Spotify</small></div></div>
+          <div class="np"><div class="art"></div><div><h3 data-i18n="np">Now playing</h3><small data-i18n="np_sub">Axera on Spotify</small></div></div>
           <div class="viz" id="viz"></div>
           <div class="ctl">
             <button class="pbtn" id="play" aria-label="Play visualizer" aria-pressed="false">▶</button>
@@ -141,10 +148,10 @@ programming  music  linux
 </style>
 <section class="into" aria-labelledby="into-h">
   <div class="wrap">
-    <h2 id="into-h">What I'm into</h2>
-    <p class="lede">Three things take up most of my free time. This site is where they all live.</p>
+    <h2 id="into-h" data-i18n="into_h">What I'm into</h2>
+    <p class="lede" data-i18n="into_lede">Three things take up most of my free time. This site is where they all live.</p>
     <div class="int" id="interests"></div>
-    <p class="note">Short descriptions are sample text. Swap in your own words.</p>
+    <p class="note" data-i18n="into_note">Short descriptions are sample text. Swap in your own words.</p>
   </div>
 </section>
 
@@ -161,10 +168,10 @@ programming  music  linux
 </style>
 <section id="projects" aria-labelledby="proj-h">
   <div class="wrap">
-    <h2 id="proj-h">Projects</h2>
-    <p class="lede">Things I've built, am building, or keep tinkering with.</p>
+    <h2 id="proj-h" data-i18n="proj_h">Projects</h2>
+    <p class="lede" data-i18n="proj_lede">Things I've built, am building, or keep tinkering with.</p>
     <div class="proj" id="proj"></div>
-    <p class="note">Both are sample projects. Send me yours and I'll swap them in.</p>
+    <p class="note" data-i18n="proj_note">Both are sample projects. Send me yours and I'll swap them in.</p>
   </div>
 </section>
 
@@ -174,9 +181,9 @@ programming  music  linux
 <section id="music" class="mus" aria-labelledby="mus-h">
   <div class="wrap">
     <div>
-      <h2 id="mus-h">Music</h2>
-      <p class="lede">All my releases are on Spotify.</p>
-      <a class="btn" href="https://open.spotify.com/artist/4hV3qdMrtKv8yiDNFiE4Yt">Listen on Spotify</a>
+      <h2 id="mus-h" data-i18n="mus_h">Music</h2>
+      <p class="lede" data-i18n="mus_lede">All my releases are on Spotify.</p>
+      <a class="btn" href="https://open.spotify.com/artist/4hV3qdMrtKv8yiDNFiE4Yt" data-i18n="mus_btn">Listen on Spotify</a>
     </div>
   </div>
 </section>
@@ -189,10 +196,10 @@ programming  music  linux
 </style>
 <section id="setup" aria-labelledby="set-h">
   <div class="wrap">
-    <h2 id="set-h">My setup</h2>
-    <p class="lede">The Linux corner. What I run day to day, and what I keep fiddling with.</p>
+    <h2 id="set-h" data-i18n="set_h">My setup</h2>
+    <p class="lede" data-i18n="set_lede">The Linux corner. What I run day to day, and what I keep fiddling with.</p>
     <dl class="setup" id="setupList"></dl>
-    <p class="note">Distro and desktop are yours. Editor, shell, terminal and DAW are samples.</p>
+    <p class="note" data-i18n="set_note">Distro and desktop are yours. Editor, shell, terminal and DAW are samples.</p>
   </div>
 </section>
 
@@ -211,67 +218,127 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 </style>
 <section id="links" class="links" aria-labelledby="lk-h">
   <div class="wrap">
-    <h2 id="lk-h">Find me online</h2>
-    <p class="lede">Code, music and chat. Pick your platform.</p>
+    <h2 id="lk-h" data-i18n="lk_h">Find me online</h2>
+    <p class="lede" data-i18n="lk_lede">Code, music and chat. Pick your platform.</p>
     <div class="lk" id="lk"></div>
   </div>
 </section>
 <footer>
-  <div class="wrap"><span>Axera, 2026</span><span>Hand-built, hosted on GitHub Pages.</span></div>
+  <div class="wrap"><span>Axera, 2026</span><span data-i18n="foot">Hand-built, hosted on GitHub Pages.</span></div>
 </footer>
 
 <script>
 {
   const $ = s => document.querySelector(s);
+  const L = (o, l) => (o && typeof o === "object") ? o[l] : o;
+
+  const T = {
+    ja: {
+      nav_home:"ホーム", nav_projects:"プロジェクト", nav_music:"音楽", nav_setup:"環境", nav_links:"リンク",
+      hero:"コードを書いて、音楽を作って、Linuxの環境を自分好みに整えています。",
+      cta_proj:"プロジェクトを見る", cta_links:"リンク一覧",
+      np:"再生中", np_sub:"SpotifyのAxera",
+      into_h:"好きなこと", into_lede:"自由な時間のほとんどはこの3つに使っています。このサイトはその全部の置き場所です。",
+      into_note:"説明文はサンプルです。自分の言葉に置き換えてください。",
+      proj_h:"プロジェクト", proj_lede:"作ったもの、作っているもの、ずっといじり続けているもの。",
+      proj_note:"どちらもサンプルのプロジェクトです。本物を送ってくれれば差し替えます。",
+      view:"詳しく見る",
+      mus_h:"音楽", mus_lede:"リリースした曲はすべてSpotifyで聴けます。", mus_btn:"Spotifyで聴く",
+      set_h:"使用環境", set_lede:"Linuxコーナー。普段使っているものと、ついいじってしまうもの。",
+      set_note:"ディストロとデスクトップは本物です。エディタ、シェル、ターミナル、DAWはサンプルです。",
+      lk_h:"リンク", lk_lede:"コード、音楽、チャット。好きな場所からどうぞ。",
+      foot:"手作りのサイト。GitHub Pagesで公開中。",
+      tap:"タップでコピー", copied:"コピーしました: ", user:"ユーザー名: ",
+      play:"ビジュアライザーを再生", pause:"ビジュアライザーを一時停止",
+      sw:"EN", swLabel:"Switch to English", swLang:"en"
+    },
+    en: {
+      nav_home:"Home", nav_projects:"Projects", nav_music:"Music", nav_setup:"Setup", nav_links:"Links",
+      hero:"I write code, make music, and keep my Linux setup just the way I like it.",
+      cta_proj:"See my projects", cta_links:"Find me online",
+      np:"Now playing", np_sub:"Axera on Spotify",
+      into_h:"What I'm into", into_lede:"Three things take up most of my free time. This site is where they all live.",
+      into_note:"Short descriptions are sample text. Swap in your own words.",
+      proj_h:"Projects", proj_lede:"Things I've built, am building, or keep tinkering with.",
+      proj_note:"Both are sample projects. Send me yours and I'll swap them in.",
+      view:"View project",
+      mus_h:"Music", mus_lede:"All my releases are on Spotify.", mus_btn:"Listen on Spotify",
+      set_h:"My setup", set_lede:"The Linux corner. What I run day to day, and what I keep fiddling with.",
+      set_note:"Distro and desktop are yours. Editor, shell, terminal and DAW are samples.",
+      lk_h:"Find me online", lk_lede:"Code, music and chat. Pick your platform.",
+      foot:"Hand-built, hosted on GitHub Pages.",
+      tap:"tap to copy", copied:"Copied ", user:"Username: ",
+      play:"Play visualizer", pause:"Pause visualizer",
+      sw:"日本語", swLabel:"日本語に切り替え", swLang:"ja"
+    }
+  };
 
   const interests = [
-    {n:"Programming", c:"var(--acc)", d:"Small tools, websites and scripts that scratch my own itch."},
-    {n:"Music", c:"var(--lil)", d:"Making beats and loops, and always hunting for new stuff to listen to."},
-    {n:"Linux", c:"var(--mint)", d:"Tweaking my desktop, trying new tools, and fixing what I broke."}
+    {n:{ja:"プログラミング",en:"Programming"}, c:"var(--acc)", d:{ja:"自分のための小さなツールやウェブサイト、スクリプトを作っています。",en:"Small tools, websites and scripts that scratch my own itch."}},
+    {n:{ja:"音楽",en:"Music"}, c:"var(--lil)", d:{ja:"自分の曲を作りつつ、新しく聴く音楽をいつも探しています。",en:"Making my own music, and always hunting for new stuff to listen to."}},
+    {n:"Linux", c:"var(--mint)", d:{ja:"デスクトップをいじったり、新しいツールを試したり、壊したものを直したり。",en:"Tweaking my desktop, trying new tools, and fixing what I broke."}}
   ];
-  $("#interests").innerHTML = interests.map(i => `<div style="--c:${i.c}"><h3>${i.n}</h3><p>${i.d}</p></div>`).join("");
-
   const projects = [
-    {n:"Dotfiles", d:"My configs for the shell, editor and window manager, so a fresh install feels like home in minutes.", t:["Linux","Shell"], l:"#"},
-    {n:"Discord bot", d:"A small bot for my friends' server that shares what everyone's listening to.", t:["Python","Discord"], l:"#"}
+    {n:"Dotfiles", d:{ja:"シェル、エディタ、デスクトップの設定ファイル。新しくインストールしても数分でいつもの環境に戻せます。",en:"My configs for the shell, editor and desktop, so a fresh install feels like home in minutes."}, t:["Linux","Shell"], l:"#"},
+    {n:{ja:"Discord Bot",en:"Discord bot"}, d:{ja:"友達のサーバー用の小さなBot。みんなが今聴いている曲をシェアします。",en:"A small bot for my friends' server that shares what everyone's listening to."}, t:["Python","Discord"], l:"#"}
   ];
-  $("#proj").innerHTML = projects.map(p => `<article class="pc${p.f?" feat":""}"><h3>${p.n}</h3><p>${p.d}</p><div class="tags">${p.t.map(x=>`<span>${x}</span>`).join("")}</div><a href="${p.l}">View project</a></article>`).join("");
-
-
-  const setup = [["Distro","CachyOS (Arch-based)"],["Desktop","KDE Plasma"],["Editor","Neovim"],["Shell","fish"],["Terminal","Konsole"],["DAW","Bitwig"]];
-  $("#setupList").innerHTML = setup.map(([k,v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
-
+  const setup = [
+    [{ja:"ディストロ",en:"Distro"},"CachyOS (Arch-based)"],[{ja:"デスクトップ",en:"Desktop"},"KDE Plasma"],
+    [{ja:"エディタ",en:"Editor"},"Neovim"],[{ja:"シェル",en:"Shell"},"fish"],
+    [{ja:"ターミナル",en:"Terminal"},"Konsole"],["DAW","Bitwig"]
+  ];
   const links = [
-    {n:"GitHub", d:"Code and projects", h:"#"},
-    {n:"Spotify", d:"My music", h:"https://open.spotify.com/artist/4hV3qdMrtKv8yiDNFiE4Yt"},
-    {n:"Discord", d:".axera · tap to copy", copy:".axera"}
+    {n:"GitHub", d:{ja:"コードとプロジェクト",en:"Code and projects"}, h:"#"},
+    {n:"Spotify", d:{ja:"Axeraの音楽",en:"My music"}, h:"https://open.spotify.com/artist/4hV3qdMrtKv8yiDNFiE4Yt"},
+    {n:"Discord", copy:".axera"}
   ];
-  $("#lk").innerHTML = links.map(l => l.copy
-    ? `<button type="button" data-copy="${l.copy}"><b>${l.n}</b><small>${l.d}</small></button>`
-    : `<a href="${l.h}"><b>${l.n}</b><small>${l.d}</small></a>`).join("");
+
+  let lang = "ja";
+  try { const saved = localStorage.getItem("axera-lang"); if (saved === "en" || saved === "ja") lang = saved; } catch {}
+
+  const play = $("#play"), win = $("#playerWin"), clock = $("#clock"), sw = $("#lang");
+
+  function render() {
+    const t = T[lang];
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-i18n]").forEach(el => { const k = el.dataset.i18n; if (t[k] != null) el.textContent = t[k]; });
+    $("#interests").innerHTML = interests.map(i => `<div style="--c:${i.c}"><h3>${L(i.n,lang)}</h3><p>${L(i.d,lang)}</p></div>`).join("");
+    $("#proj").innerHTML = projects.map(p => `<article class="pc"><h3>${L(p.n,lang)}</h3><p>${L(p.d,lang)}</p><div class="tags">${p.t.map(x=>`<span>${x}</span>`).join("")}</div><a href="${p.l}">${t.view}</a></article>`).join("");
+    $("#setupList").innerHTML = setup.map(([k,v]) => `<div><dt>${L(k,lang)}</dt><dd>${v}</dd></div>`).join("");
+    $("#lk").innerHTML = links.map(l => l.copy
+      ? `<button type="button" data-copy="${l.copy}"><b>${l.n}</b><small>${l.copy} · ${t.tap}</small></button>`
+      : `<a href="${l.h}"><b>${l.n}</b><small>${L(l.d,lang)}</small></a>`).join("");
+    sw.textContent = t.sw; sw.lang = t.swLang; sw.setAttribute("aria-label", t.swLabel);
+    play.setAttribute("aria-label", win.classList.contains("playing") ? t.pause : t.play);
+    tick();
+  }
+
+  sw.addEventListener("click", () => {
+    lang = lang === "ja" ? "en" : "ja";
+    try { localStorage.setItem("axera-lang", lang); } catch {}
+    render();
+  });
+
   $("#lk").addEventListener("click", async e => {
     const b = e.target.closest("button[data-copy]"); if (!b) return;
-    const small = b.querySelector("small");
-    try { await navigator.clipboard.writeText(b.dataset.copy); small.textContent = "Copied " + b.dataset.copy; }
-    catch { small.textContent = "Username: " + b.dataset.copy; }
-    setTimeout(() => { small.textContent = b.dataset.copy + " · tap to copy"; }, 2000);
+    const small = b.querySelector("small"), t = T[lang];
+    try { await navigator.clipboard.writeText(b.dataset.copy); small.textContent = t.copied + b.dataset.copy; }
+    catch { small.textContent = t.user + b.dataset.copy; }
+    setTimeout(() => { small.textContent = b.dataset.copy + " · " + T[lang].tap; }, 2000);
   });
 
   // visualizer bars, animated only when the play button is pressed
-  const viz = $("#viz");
-  viz.innerHTML = Array.from({length:24}, (_,i) => `<i style="height:${30+Math.round(Math.abs(Math.sin(i*1.7))*70)}%;animation-delay:${(i%6)*-0.15}s"></i>`).join("");
-  const play = $("#play"), win = $("#playerWin");
+  $("#viz").innerHTML = Array.from({length:24}, (_,i) => `<i style="height:${30+Math.round(Math.abs(Math.sin(i*1.7))*70)}%;animation-delay:${(i%6)*-0.15}s"></i>`).join("");
   play.addEventListener("click", () => {
     const on = win.classList.toggle("playing");
     play.textContent = on ? "❚❚" : "▶";
     play.setAttribute("aria-pressed", on);
-    play.setAttribute("aria-label", on ? "Pause visualizer" : "Play visualizer");
+    play.setAttribute("aria-label", on ? T[lang].pause : T[lang].play);
   });
 
   // status-bar clock
-  const clock = $("#clock");
-  const tick = () => { clock.textContent = new Date().toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"}); };
-  tick(); setInterval(tick, 30000);
+  function tick() { clock.textContent = new Date().toLocaleTimeString(lang === "ja" ? "ja-JP" : [], {hour:"2-digit", minute:"2-digit"}); }
+  setInterval(tick, 30000);
 
   // highlight the workspace for the section in view
   const navLinks = [...document.querySelectorAll(".ws a")];
@@ -282,6 +349,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     });
   }, {rootMargin:"-45% 0px -50% 0px"});
   ["home","projects","music","setup","links"].forEach(id => { const el = document.getElementById(id); if (el) spy.observe(el); });
+
+  render();
 }
 </script>
 </body>
