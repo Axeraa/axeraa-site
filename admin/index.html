@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Axera admin</title>
 <meta name="robots" content="noindex,nofollow">
-<meta name="claude:search" content="Admin panel for Axera's personal site. Sign in with a GitHub token, edit every piece of the site's content in Japanese and English, preview it, and save it back to the GitHub repository. A small content editor, like a headless CMS.">
+<meta name="claude:search" content="Admin panel for Axera's personal site. Sign in with a GitHub token, edit every piece of the site's content, including education and certifications, in Japanese and English, preview it, and save it back to the GitHub repository. A small content editor, like a headless CMS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -128,6 +128,7 @@ details summary{cursor:pointer;color:var(--soft);min-height:44px;display:flex;al
 
   const BLANK = {
     "projects": { title:{ja:"",en:""}, desc:{ja:"",en:""}, url:"", tags:"" },
+    "credentials": { title:{ja:"",en:""}, note:{ja:"",en:""}, issuer:"", year:"", url:"" },
     "music.releases": { title:"", year:"", url:"" },
     "setup": { label:{ja:"",en:""}, value:"" },
     "links": { name:"", url:"", copy:"", note:{ja:"",en:""} }
@@ -204,15 +205,21 @@ details summary{cursor:pointer;color:var(--soft);min-height:44px;display:flex;al
         ${bi("intro", "Intro", true)}
         ${sel("defaultLang", "Language visitors see first", [["ja", "日本語"], ["en", "English"]])}
         ${bi("footer", "Footer")}
+        ${txt("background", "Background image", { ph: "bg.webp" })}
+        <p class="hint" style="margin-top:-6px">A file in the repo (like bg.webp) or a full https:// link. Leave empty for no background.</p>
       </section>
       <section class="sec">
         <h2>Section titles</h2>
         <p class="hint">The small labels on the left of each section.</p>
-        ${bi("labels.projects", "Projects")}${bi("labels.music", "Music")}${bi("labels.setup", "Setup")}${bi("labels.links", "Links")}
+        ${bi("labels.projects", "Projects")}${bi("labels.credentials", "Education & certifications")}${bi("labels.music", "Music")}${bi("labels.setup", "Setup")}${bi("labels.links", "Links")}
       </section>
       <section class="sec">
         <h2>Projects</h2>
         ${list("projects", "project", p => bi(p + ".title", "Title") + bi(p + ".desc", "Description", true) + `<div class="pair">${txt(p + ".url", "Link (optional)", { type: "url", ph: "https://" })}${txt(p + ".tags", "Tags (optional)", { ph: "Python, Linux" })}</div>`)}
+      </section>
+      <section class="sec">
+        <h2>Education &amp; certifications</h2>
+        ${list("credentials", "credential", p => bi(p + ".title", "Title") + bi(p + ".note", "Note (optional)") + `<div class="pair">${txt(p + ".issuer", "Issued by (optional)", { ph: "CompTIA" })}${txt(p + ".year", "Year (optional)")}</div>` + txt(p + ".url", "Link (optional)", { type: "url", ph: "https://" }))}
       </section>
       <section class="sec">
         <h2>Music</h2>
