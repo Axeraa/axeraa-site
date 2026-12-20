@@ -3,8 +3,8 @@
   const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const safeUrl = u => { u = String(u || "").trim(); return /^(https?:|mailto:)/i.test(u) ? u : ""; };
   const UI = {
-    ja: { sw:"EN", swLabel:"Switch to English", swLang:"en", copy:"コピー", copied:"コピーした" },
-    en: { sw:"日本語", swLabel:"日本語に切り替え", swLang:"ja", copy:"Copy", copied:"Copied" }
+    ja: { sw:"EN", swLabel:"Switch to English", swLang:"en", copy:"コピー", copied:"コピーした", status:{ idea:"アイデア", doing:"進行中", done:"完成" } },
+    en: { sw:"日本語", swLabel:"日本語に切り替え", swLang:"ja", copy:"Copy", copied:"Copied", status:{ idea:"Idea", doing:"In progress", done:"Done" } }
   };
   const FALLBACK = { defaultLang:"ja", name:"Axera", intro:{ ja:$("#intro").textContent, en:"" }, labels:{}, footer:{ ja:"© 2026 Axera", en:"© 2026 Axera" } };
 
@@ -27,7 +27,8 @@
 
     const projects = (C.projects || []).filter(p => t(p.title)).map(p => {
       const u = safeUrl(p.url), title = esc(t(p.title));
-      return `<div class="item"><h3>${u ? `<a href="${esc(u)}">${title}</a>` : title}</h3>${t(p.desc) ? `<p>${esc(t(p.desc))}</p>` : ""}${p.tags ? `<p class="meta">${esc(p.tags)}</p>` : ""}</div>`;
+      const meta = [ui.status[p.status], p.tags].map(x => String(x || "").trim()).filter(Boolean).map(esc).join(", ");
+      return `<div class="item"><h3>${u ? `<a href="${esc(u)}">${title}</a>` : title}</h3>${t(p.desc) ? `<p>${esc(t(p.desc))}</p>` : ""}${meta ? `<p class="meta">${meta}</p>` : ""}</div>`;
     }).join("");
 
     const creds = (C.credentials || []).filter(c => t(c.title)).map(c => {
