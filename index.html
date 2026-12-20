@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Axera</title>
-<meta name="claude:search" content="A plain, typographic personal homepage for Axera over a dimmed background of Axera's character art: a large name, a one-line intro, and ruled sections for projects, education and certifications, music, desktop setup and links. Japanese by default with a switch to English. Similar to a minimal developer or musician homepage.">
+<meta name="claude:search" content="A plain, typographic personal homepage for Axera over a dimmed background of Axera's character art: a large name, a short intro, and ruled sections for about, projects, education and certifications, music, desktop setup and links. Japanese by default with a switch to English. Similar to a minimal developer or musician homepage.">
 <meta name="description" content="Axera — programming, music and Linux.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,6 +36,8 @@ a:hover{color:var(--acc)}
 h1{font-size:clamp(68px,15vw,156px);font-weight:700;letter-spacing:-.04em;line-height:.92;margin:0}
 .intro{font-size:clamp(20px,2.4vw,26px);line-height:1.55;max-width:26em;margin:28px 0 0}
 :lang(ja) .intro{max-width:19em;line-height:1.7}
+.tag{font-size:clamp(16px,1.6vw,18px);color:var(--soft);max-width:34em;margin:14px 0 0}
+.tag:empty{display:none}
 </style>
 <header class="wrap top">
   <button class="lang" id="lang" type="button" lang="en" aria-label="Switch to English">EN</button>
@@ -44,6 +46,7 @@ h1{font-size:clamp(68px,15vw,156px);font-weight:700;letter-spacing:-.04em;line-h
   <div class="hero">
     <h1 id="name">Axera</h1>
     <p class="intro" id="intro">内心では自分のことが嫌い。音楽とかピアノをやってます。Linuxは、面倒を起こしてないときならいいやつ。</p>
+    <p class="tag" id="tag">どこにでもいるハイエナ系男の娘、Linux好き、クラシック音楽好き、ポンコツピアニスト。</p>
   </div>
 
 <style>
@@ -59,6 +62,11 @@ h1{font-size:clamp(68px,15vw,156px);font-weight:700;letter-spacing:-.04em;line-h
 .cred h3{font-size:18px;font-weight:600;line-height:1.45;margin:0}
 .cred p{margin:2px 0 0;color:var(--soft);font-size:15px}
 .body>p{margin:0 0 10px;max-width:36em}
+.about{margin:0}
+.about div{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr);gap:2px 20px;padding:4px 0}
+.about dt{color:var(--mute);font-size:15px;padding-top:2px}
+.about dd{margin:0;max-width:34em}
+@media(max-width:480px){.about div{grid-template-columns:minmax(0,1fr);padding:6px 0}}
 .rel{list-style:none;padding:0;margin:0 0 14px}
 .rel li{padding:3px 0}
 .setup{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:18px 32px;margin:0}
@@ -104,6 +112,9 @@ h1{font-size:clamp(68px,15vw,156px);font-weight:700;letter-spacing:-.04em;line-h
     document.title = C.name || "Axera";
     $("#name").textContent = C.name || "Axera";
     $("#intro").textContent = t(C.intro);
+    $("#tag").textContent = t(C.tagline);
+
+    const about = (C.about || []).filter(a => t(a.value)).map(a => `<div><dt>${esc(t(a.label))}</dt><dd>${esc(t(a.value))}</dd></div>`).join("");
 
     const projects = (C.projects || []).filter(p => t(p.title)).map(p => {
       const u = safeUrl(p.url), title = esc(t(p.title));
@@ -135,6 +146,7 @@ h1{font-size:clamp(68px,15vw,156px);font-weight:700;letter-spacing:-.04em;line-h
     }).join("");
 
     $("#sections").innerHTML =
+      section("about", L.about, about ? `<dl class="about">${about}</dl>` : "") +
       section("projects", L.projects, projects) +
       section("credentials", L.credentials, creds) +
       section("music", L.music, music) +
