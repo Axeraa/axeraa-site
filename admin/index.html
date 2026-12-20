@@ -127,6 +127,7 @@ details summary{cursor:pointer;color:var(--soft);min-height:44px;display:flex;al
   const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
   const BLANK = {
+    "about": { label:{ja:"",en:""}, value:{ja:"",en:""} },
     "projects": { title:{ja:"",en:""}, desc:{ja:"",en:""}, url:"", tags:"" },
     "credentials": { title:{ja:"",en:""}, note:{ja:"",en:""}, issuer:"", year:"", url:"" },
     "music.releases": { title:"", year:"", url:"" },
@@ -203,6 +204,7 @@ details summary{cursor:pointer;color:var(--soft);min-height:44px;display:flex;al
         <p class="hint">The name and line of text at the top of the page.</p>
         ${txt("name", "Name")}
         ${bi("intro", "Intro", true)}
+        ${bi("tagline", "Second line under the intro (optional)", true)}
         ${sel("defaultLang", "Language visitors see first", [["ja", "日本語"], ["en", "English"]])}
         ${bi("footer", "Footer")}
         ${txt("background", "Background image", { ph: "bg.webp" })}
@@ -211,7 +213,12 @@ details summary{cursor:pointer;color:var(--soft);min-height:44px;display:flex;al
       <section class="sec">
         <h2>Section titles</h2>
         <p class="hint">The small labels on the left of each section.</p>
-        ${bi("labels.projects", "Projects")}${bi("labels.credentials", "Education & certifications")}${bi("labels.music", "Music")}${bi("labels.setup", "Setup")}${bi("labels.links", "Links")}
+        ${bi("labels.about", "About")}${bi("labels.projects", "Projects")}${bi("labels.credentials", "Education & certifications")}${bi("labels.music", "Music")}${bi("labels.setup", "Setup")}${bi("labels.links", "Links")}
+      </section>
+      <section class="sec">
+        <h2>About</h2>
+        <p class="hint">Short facts shown as label and text, like Languages or Work.</p>
+        ${list("about", "fact", p => bi(p + ".label", "Label") + bi(p + ".value", "Text", true))}
       </section>
       <section class="sec">
         <h2>Projects</h2>
