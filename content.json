@@ -2,11 +2,11 @@
   "defaultLang": "ja",
   "name": "Axera",
   "intro": {
-    "ja": "内心では自分のことが嫌い。音楽とかピアノをやってます。Linuxは、面倒を起こしてないときならいいやつ。",
+    "ja": "内心、自分のことが大嫌い。音楽とかピアノやってる。Linuxはクソめんどくさくない時なら最高。",
     "en": "I internally hate myself, I do music/piano stuff, and linux is better when it's not being a pain in the ass."
   },
   "tagline": {
-    "ja": "どこにでもいるハイエナ系男の娘、Linux好き、クラシック音楽好き、ポンコツピアニスト。",
+    "ja": "ただのハイエナ系フェムボーイ。Linux好き、クラシック音楽好き、ポンコツピアニスト。",
     "en": "Your average yeen femboy, linux enjoyer, classical music enthusiast & idiot pianist."
   },
   "background": "bg.webp",
@@ -43,7 +43,7 @@
         "en": "Languages"
       },
       "value": {
-        "ja": "英語・日本語（どちらも流暢）",
+        "ja": "英語・日本語（どっちもペラペラ）",
         "en": "English and 日本語, fluent in both"
       }
     },
@@ -53,7 +53,7 @@
         "en": "Work"
       },
       "value": {
-        "ja": "サイバーセキュリティとエンジニアリングの仕事をしたり、かじったりしています。",
+        "ja": "サイバーセキュリティとエンジニアリングを仕事にしたり、かじったりしてる。",
         "en": "I dabble/work in cybersec & engineering."
       }
     }
@@ -62,7 +62,7 @@
   "credentials": [
     {
       "title": {
-        "ja": "機械工学 学士（理学士）",
+        "ja": "機械工学 学士",
         "en": "Bachelor of Science in Mechanical Engineering"
       },
       "note": {
@@ -128,7 +128,7 @@
   ],
   "music": {
     "text": {
-      "ja": "リリースした曲はSpotifyで聴けます。",
+      "ja": "曲はSpotifyで聴ける。",
       "en": "My releases are on Spotify."
     },
     "url": "https://open.spotify.com/artist/4hV3qdMrtKv8yiDNFiE4Yt",

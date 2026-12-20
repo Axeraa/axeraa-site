@@ -3,7 +3,7 @@
   const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const safeUrl = u => { u = String(u || "").trim(); return /^(https?:|mailto:)/i.test(u) ? u : ""; };
   const UI = {
-    ja: { sw:"EN", swLabel:"Switch to English", swLang:"en", copy:"コピー", copied:"コピーしました" },
+    ja: { sw:"EN", swLabel:"Switch to English", swLang:"en", copy:"コピー", copied:"コピーした" },
     en: { sw:"日本語", swLabel:"日本語に切り替え", swLang:"ja", copy:"Copy", copied:"Copied" }
   };
   const FALLBACK = { defaultLang:"ja", name:"Axera", intro:{ ja:$("#intro").textContent, en:"" }, labels:{}, footer:{ ja:"© 2026 Axera", en:"© 2026 Axera" } };
