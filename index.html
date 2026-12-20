@@ -4,16 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Axera</title>
-<meta name="claude:search" content="A plain, typographic personal homepage for Axera: a large name, a one-line intro, and ruled sections for projects, music, desktop setup and links. Japanese by default with a switch to English. Similar to a minimal developer or musician homepage.">
+<meta name="claude:search" content="A plain, typographic personal homepage for Axera over a dimmed background of Axera's character art: a large name, a one-line intro, and ruled sections for projects, education and certifications, music, desktop setup and links. Japanese by default with a switch to English. Similar to a minimal developer or musician homepage.">
 <meta name="description" content="Axera — programming, music and Linux.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* One dark palette, one type family (Plex Sans JP covers Latin + Japanese), Plex Mono only for software names. No cards, no glow: type and rules carry the page. */
-:root{color-scheme:dark;--bg:#15171b;--ink:#ecebe7;--soft:#c9c8c3;--mute:#8d929b;--rule:#2a2e35;--acc:#9ec1ff;--sans:"IBM Plex Sans JP","IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+:root{color-scheme:dark;--bg:#000;--ink:#ecebe7;--soft:#c9c8c3;--mute:#8d929b;--rule:rgba(255,255,255,.16);--acc:#9ec1ff;--sans:"IBM Plex Sans JP","IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;--art:url("bg.webp")}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(0,0,0,var(--dim,.6)),rgba(0,0,0,var(--dim,.6))),var(--art) center/cover no-repeat}
+.hero,.row,.foot{text-shadow:0 1px 12px #000,0 0 2px #000}
 a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:1px;text-underline-offset:.24em}
 a:hover{color:var(--acc)}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:2px}
@@ -41,7 +43,7 @@ h1{font-size:clamp(68px,15vw,156px);font-weight:700;letter-spacing:-.04em;line-h
 <main class="wrap">
   <div class="hero">
     <h1 id="name">Axera</h1>
-    <p class="intro" id="intro">コードを書いて、音楽を作って、Linuxの環境を自分好みに整えています。</p>
+    <p class="intro" id="intro">内心では自分のことが嫌い。音楽とかピアノをやってます。Linuxは、面倒を起こしてないときならいいやつ。</p>
   </div>
 
 <style>
@@ -51,6 +53,11 @@ h1{font-size:clamp(68px,15vw,156px);font-weight:700;letter-spacing:-.04em;line-h
 .item h3{font-size:20px;font-weight:600;line-height:1.4;margin:0}
 .item p{margin:6px 0 0;color:var(--soft);max-width:36em}
 .meta{color:var(--mute);font-size:14px}
+.cred{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 24px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.cred:first-child{padding-top:0}
+.cred:last-child{border-bottom:0;padding-bottom:0}
+.cred h3{font-size:18px;font-weight:600;line-height:1.45;margin:0}
+.cred p{margin:2px 0 0;color:var(--soft);font-size:15px}
 .body>p{margin:0 0 10px;max-width:36em}
 .rel{list-style:none;padding:0;margin:0 0 14px}
 .rel li{padding:3px 0}
@@ -103,6 +110,12 @@ h1{font-size:clamp(68px,15vw,156px);font-weight:700;letter-spacing:-.04em;line-h
       return `<div class="item"><h3>${u ? `<a href="${esc(u)}">${title}</a>` : title}</h3>${t(p.desc) ? `<p>${esc(t(p.desc))}</p>` : ""}${p.tags ? `<p class="meta">${esc(p.tags)}</p>` : ""}</div>`;
     }).join("");
 
+    const creds = (C.credentials || []).filter(c => t(c.title)).map(c => {
+      const u = safeUrl(c.url), title = esc(t(c.title));
+      const meta = [c.issuer, c.year].map(x => String(x || "").trim()).filter(Boolean).map(esc).join(", ");
+      return `<div class="cred"><div><h3>${u ? `<a href="${esc(u)}">${title}</a>` : title}</h3>${t(c.note) ? `<p>${esc(t(c.note))}</p>` : ""}</div>${meta ? `<span class="meta">${meta}</span>` : ""}</div>`;
+    }).join("");
+
     const m = C.music || {}, mu = safeUrl(m.url);
     const releases = (m.releases || []).filter(r => r.title).map(r => {
       const u = safeUrl(r.url);
@@ -123,10 +136,13 @@ h1{font-size:clamp(68px,15vw,156px);font-weight:700;letter-spacing:-.04em;line-h
 
     $("#sections").innerHTML =
       section("projects", L.projects, projects) +
+      section("credentials", L.credentials, creds) +
       section("music", L.music, music) +
       section("setup", L.setup, setup ? `<dl class="setup">${setup}</dl>` : "") +
       section("links", L.links, links ? `<ul class="links">${links}</ul>` : "");
 
+    const bg = C.background === undefined ? "bg.webp" : String(C.background || "").trim();
+    document.body.style.setProperty("--art", bg && /^(https?:\/\/|[\w.\/-]+$)/.test(bg) ? `url("${bg.replace(/["\\]/g, "")}")` : "none");
     $("#foot").textContent = t(C.footer);
     const sw = $("#lang");
     sw.textContent = ui.sw; sw.lang = ui.swLang; sw.setAttribute("aria-label", ui.swLabel);
