@@ -2,32 +2,150 @@
   "defaultLang": "ja",
   "name": "Axera",
   "intro": {
-    "ja": "コードを書いて、音楽を作って、Linuxの環境を自分好みに整えています。",
-    "en": "I write code, make music, and keep my Linux setup just the way I like it."
+    "ja": "内心では自分のことが嫌い。音楽とかピアノをやってます。Linuxは、面倒を起こしてないときならいいやつ。",
+    "en": "I internally hate myself, I do music/piano stuff, and linux is better when it's not being a pain in the ass."
   },
+  "background": "bg.webp",
   "labels": {
-    "projects": { "ja": "プロジェクト", "en": "Projects" },
-    "music": { "ja": "音楽", "en": "Music" },
-    "setup": { "ja": "使用環境", "en": "Setup" },
-    "links": { "ja": "リンク", "en": "Elsewhere" }
+    "projects": {
+      "ja": "プロジェクト",
+      "en": "Projects"
+    },
+    "credentials": {
+      "ja": "学歴・資格",
+      "en": "Education & certifications"
+    },
+    "music": {
+      "ja": "音楽",
+      "en": "Music"
+    },
+    "setup": {
+      "ja": "使用環境",
+      "en": "Setup"
+    },
+    "links": {
+      "ja": "リンク",
+      "en": "Elsewhere"
+    }
   },
   "projects": [],
+  "credentials": [
+    {
+      "title": {
+        "ja": "機械工学 学士（理学士）",
+        "en": "Bachelor of Science in Mechanical Engineering"
+      },
+      "note": {
+        "ja": "副専攻：物理学",
+        "en": "Minor in Physics"
+      },
+      "issuer": "",
+      "year": "",
+      "url": ""
+    },
+    {
+      "title": {
+        "ja": "Cisco Certified Network Associate (CCNA)",
+        "en": "Cisco Certified Network Associate (CCNA)"
+      },
+      "note": {
+        "ja": "",
+        "en": ""
+      },
+      "issuer": "Cisco",
+      "year": "",
+      "url": ""
+    },
+    {
+      "title": {
+        "ja": "CompTIA Security+",
+        "en": "CompTIA Security+"
+      },
+      "note": {
+        "ja": "",
+        "en": ""
+      },
+      "issuer": "CompTIA",
+      "year": "",
+      "url": ""
+    },
+    {
+      "title": {
+        "ja": "Google IT Support Professional Certificate",
+        "en": "Google IT Support Professional Certificate"
+      },
+      "note": {
+        "ja": "",
+        "en": ""
+      },
+      "issuer": "Google",
+      "year": "",
+      "url": ""
+    },
+    {
+      "title": {
+        "ja": "Certified Ethical Hacker (CEH)",
+        "en": "Certified Ethical Hacker (CEH)"
+      },
+      "note": {
+        "ja": "",
+        "en": ""
+      },
+      "issuer": "EC-Council",
+      "year": "",
+      "url": ""
+    }
+  ],
   "music": {
     "text": {
       "ja": "リリースした曲はSpotifyで聴けます。",
       "en": "My releases are on Spotify."
     },
     "url": "https://open.spotify.com/artist/4hV3qdMrtKv8yiDNFiE4Yt",
-    "linkText": { "ja": "Spotifyで聴く", "en": "Listen on Spotify" },
+    "linkText": {
+      "ja": "Spotifyで聴く",
+      "en": "Listen on Spotify"
+    },
     "releases": []
   },
   "setup": [
-    { "label": { "ja": "ディストロ", "en": "Distro" }, "value": "CachyOS" },
-    { "label": { "ja": "デスクトップ", "en": "Desktop" }, "value": "KDE Plasma" }
+    {
+      "label": {
+        "ja": "ディストロ",
+        "en": "Distro"
+      },
+      "value": "CachyOS"
+    },
+    {
+      "label": {
+        "ja": "デスクトップ",
+        "en": "Desktop"
+      },
+      "value": "KDE Plasma"
+    }
   ],
   "links": [
-    { "name": "Spotify", "url": "https://open.spotify.com/artist/4hV3qdMrtKv8yiDNFiE4Yt", "copy": "", "note": { "ja": "", "en": "" } },
-    { "name": "Discord", "url": "", "copy": ".axera", "note": { "ja": "", "en": "" } }
+    {
+      "name": "Spotify",
+      "url": "https://open.spotify.com/artist/4hV3qdMrtKv8yiDNFiE4Yt",
+      "copy": "",
+      "note": {
+        "ja": "",
+        "en": ""
+      }
+    },
+    {
+      "name": "Discord",
+      "url": "",
+      "copy": ".axera",
+      "note": {
+        "ja": "",
+        "en": ""
+      }
+    }
   ],
-  "footer": { "ja": "© 2026 Axera", "en": "© 2026 Axera" }
+  "footer": {
+    "ja": "© 2026 Axera",
+    "en": "© 2026 Axera"
+  }
 }
