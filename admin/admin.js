@@ -14,7 +14,7 @@
   };
 
   let token = "", usingVault = false;
-  let sha = "", state = null, dirty = false, discardArmed = false, siteLoaded = false;
+  let sha = "", state = null, dirty = false, discardArmed = false, siteLoaded = false, savingSite = false;
   let notes = null, notesSha = null, nDirty = false, saving = false, again = false, conflict = false, saveTimer = 0, doneOpen = false;
 
   // ---------- helpers ----------
@@ -35,6 +35,7 @@
     dirty = true; discardArmed = false; $("#discard").textContent = "Discard changes";
     setStatus("Unsaved changes");
     try { localStorage.setItem("axera-draft", JSON.stringify(state)); } catch {}
+    updatePub();
   }
 
   async function gh(repo, path, method = "GET", body) {
@@ -131,7 +132,7 @@
       </section>
       <section class="sec">
         <h2>Projects</h2>
-        ${list("projects", "project", p => bi(p + ".title", "Title") + bi(p + ".desc", "Description", true) + `<div class="pair">${txt(p + ".url", "Link (optional)", { type: "url", ph: "https://" })}${txt(p + ".tags", "Tags (optional)", { ph: "Python, Linux" })}</div>`)}
+        ${list("projects", "project", p => (get(p + ".id") ? `<p class="hint">Linked to a project on your dashboard. Its status follows the dashboard.</p>` : "") + bi(p + ".title", "Title") + bi(p + ".desc", "Description", true) + `<div class="pair">${txt(p + ".url", "Link (optional)", { type: "url", ph: "https://" })}${txt(p + ".tags", "Tags (optional)", { ph: "Python, Linux" })}</div>` + sel(p + ".status", "Status shown on the site", [["", "None"], ["idea", "Idea"], ["doing", "In progress"], ["done", "Done"]]))}
       </section>
       <section class="sec">
         <h2>Education &amp; certifications</h2>
@@ -194,8 +195,10 @@
   async function load() {
     const d = await gh(SITE, `/contents/${FILE}?ref=${BRANCH}`);
     sha = d.sha; state = JSON.parse(dec(d.content)); dirty = false;
+    if (!Array.isArray(state.projects)) state.projects = [];
     try { localStorage.setItem("axera-draft", JSON.stringify(state)); } catch {}
-    renderForm();
+    renderForm(); updatePub();
+    if (notes && !$("#dash").hidden) renderDash();
   }
   async function loadSite() {
     setStatus("Loading the site content…");
@@ -207,20 +210,42 @@
     }
   }
 
-  $("#save").addEventListener("click", async () => {
-    if (!dirty) { setStatus("Nothing to save. Everything matches the live site."); return; }
-    const btn = $("#save"); btn.disabled = true; setStatus("Saving…");
+  async function saveSite() {
+    if (!dirty) { setStatus("Nothing to save. Everything matches the live site."); return true; }
+    if (savingSite) return false;
+    savingSite = true; $("#save").disabled = true; $("#publish").disabled = true;
+    setStatus("Saving…"); say("#pubMsg", "Publishing…");
     try {
       const r = await gh(SITE, `/contents/${FILE}`, "PUT", { message: "Update site content from admin panel", content: enc(JSON.stringify(state, null, 2) + "\n"), sha, branch: BRANCH });
       sha = r.content.sha; dirty = false;
       setStatus("Saved. The live site updates in about a minute.", "ok");
+      updatePub("Published. The live site updates in about a minute.");
+      return true;
     } catch (e) {
-      setStatus(e.status === 409 || e.status === 422
-        ? "Not saved: the file on GitHub changed since you opened it. Copy anything you need from Raw JSON, then discard and try again."
+      const msg = e.status === 409 || e.status === 422
+        ? "Not saved: the site content on GitHub changed since you opened the panel. Open the Website tab, copy anything you need from Raw JSON, then discard and try again."
         : e.status === 401 || e.status === 403 ? "Not saved: GitHub refused the token. It needs Contents: Read and write on axeraa-site."
-        : "Not saved: " + why(e), "err");
-    } finally { btn.disabled = false; }
-  });
+        : "Not saved: " + why(e);
+      setStatus(msg, "err"); updatePub(); say("#pubMsg", msg, "err");
+      return false;
+    } finally { savingSite = false; $("#save").disabled = false; $("#publish").disabled = false; }
+  }
+  $("#save").addEventListener("click", saveSite);
+  $("#publish").addEventListener("click", saveSite);
+
+  // The bar on the dashboard that says the website has changes waiting to be published.
+  let pubTimer = 0;
+  function updatePub(done) {
+    clearTimeout(pubTimer);
+    const bar = $("#pubBar");
+    if (done) {
+      bar.hidden = false; $("#publish").hidden = true; say("#pubMsg", done, "ok");
+      pubTimer = setTimeout(() => updatePub(), 6000); return;
+    }
+    $("#publish").hidden = false;
+    bar.hidden = !dirty;
+    if (dirty) say("#pubMsg", "Website changes aren't published yet.");
+  }
 
   $("#discard").addEventListener("click", async () => {
     if (dirty && !discardArmed) { discardArmed = true; $("#discard").textContent = "Click again to discard"; return; }
@@ -280,11 +305,27 @@
       </li>`;
     const order = Object.fromEntries(STATUSES.map(([v], i) => [v, i]));
     const projects = [...notes.projects].sort((a, b) => (order[a.status] ?? 1) - (order[b.status] ?? 1));
-    const proj = p => `<article class="card" data-kind="projects" data-id="${esc(p.id)}" data-status="${esc(p.status)}">
+    const proj = p => {
+      const i = siteIdx(p.id), sp = i < 0 ? "" : `projects.${i}`;
+      const f = (k, label, o = {}) => {
+        const v = esc(get(`${sp}.${k}`)), id = `sp-${esc(p.id)}-${k.replace(".", "-")}`;
+        return `<div class="pf"><label for="${id}">${label}</label>${o.area
+          ? `<textarea id="${id}" data-sp="${sp}.${k}" rows="2">${v}</textarea>`
+          : `<input id="${id}" data-sp="${sp}.${k}" value="${v}"${o.ph ? ` placeholder="${esc(o.ph)}"` : ""}${o.type ? ` type="${o.type}"` : ""}>`}</div>`;
+      };
+      return `<article class="card" data-kind="projects" data-id="${esc(p.id)}" data-status="${esc(p.status)}">
         <input class="plain title" data-k="title" value="${esc(p.title)}" placeholder="Untitled project" aria-label="Project name">
-        <textarea class="plain" data-k="body" placeholder="Notes, links, next steps" aria-label="Project notes">${esc(p.body)}</textarea>
+        <textarea class="plain" data-k="body" placeholder="Private notes, links, next steps" aria-label="Project notes">${esc(p.body)}</textarea>
+        <label class="onsite"><input type="checkbox" data-act="onsite"${i >= 0 ? " checked" : ""}${state ? "" : " disabled"}> Show on website</label>
+        ${i >= 0 ? `<div class="pub">
+          <p class="hint">What visitors see. Your private notes above stay private.</p>
+          <div class="pf2">${f("title.en", "Title")}${f("title.ja", "Title <b>日本語</b>")}</div>
+          <div class="pf2">${f("desc.en", "Description", { area: true })}${f("desc.ja", "Description <b>日本語</b>", { area: true })}</div>
+          <div class="pf2">${f("url", "Link", { type: "url", ph: "https://" })}${f("tags", "Tags", { ph: "Linux, Python" })}</div>
+        </div>` : ""}
         <div class="cardfoot"><select data-k="status" aria-label="Status">${STATUSES.map(([v, n]) => `<option value="${v}"${p.status === v ? " selected" : ""}>${n}</option>`).join("")}</select><button type="button" class="btn sm danger" data-act="del">Delete</button></div>
       </article>`;
+    };
     const list = [...notes.notes].sort((a, b) => (b.updated || "").localeCompare(a.updated || ""));
     const note = n => `<article class="card" data-kind="notes" data-id="${esc(n.id)}">
         <input class="plain title" data-k="title" value="${esc(n.title)}" placeholder="Untitled" aria-label="Note title">
@@ -308,6 +349,7 @@
           <input name="title" placeholder="Add a project you want to work on" aria-label="New project" autocomplete="off">
           <button class="btn" type="submit">Add</button>
         </form>
+        ${state ? "" : `<p class="hint">Showing projects on the website needs the site content, which hasn't loaded. Open the Website tab to see why.</p>`}
         ${projects.length ? `<div class="cards">${projects.map(proj).join("")}</div>` : `<p class="hint">No projects yet. Add one above.</p>`}
       </section>
       <section class="sec">
@@ -317,6 +359,9 @@
     document.querySelectorAll("#dashBody textarea").forEach(grow);
   }
   function grow(el) { el.style.height = "auto"; el.style.height = el.scrollHeight + 2 + "px"; }
+
+  const siteIdx = id => state && Array.isArray(state.projects) ? state.projects.findIndex(x => x.id === id) : -1;
+  function unlink(id) { const i = siteIdx(id); if (i >= 0) { state.projects.splice(i, 1); markDirty(); } }
 
   function itemOf(el) {
     const box = el.closest("[data-id]"); if (!box || !notes) return [];
@@ -354,12 +399,15 @@
 
   let undoSnap = null, undoTimer = 0;
   function snapshot() {
-    undoSnap = structuredClone(notes); $("#undo").hidden = false;
+    undoSnap = { notes: structuredClone(notes), site: state ? structuredClone(state.projects) : null, dirty }; $("#undo").hidden = false;
     clearTimeout(undoTimer); undoTimer = setTimeout(() => { undoSnap = null; $("#undo").hidden = true; }, 10000);
   }
   $("#undo").addEventListener("click", () => {
     if (!undoSnap) return;
-    notes = undoSnap; undoSnap = null; $("#undo").hidden = true; touch(); renderDash();
+    const s = undoSnap; undoSnap = null; $("#undo").hidden = true;
+    notes = s.notes;
+    if (state && s.site) { state.projects = s.site; if (s.dirty) markDirty(); else { dirty = false; updatePub(); } }
+    touch(); renderDash();
   });
   $("#dashAct").addEventListener("click", () => dashFn && dashFn());
 
@@ -374,6 +422,7 @@
     $(`#dashBody form[data-add=${kind}] input`).focus();
   });
   $("#dashBody").addEventListener("input", e => {
+    if (e.target.dataset.sp) { set(e.target.dataset.sp, e.target.value); markDirty(); if (e.target.tagName === "TEXTAREA") grow(e.target); return; }
     const k = e.target.dataset.k; if (!k) return;
     const [, item, box] = itemOf(e.target); if (!item) return;
     item[k] = e.target.value;
@@ -384,14 +433,28 @@
   $("#dashBody").addEventListener("change", e => {
     const t = e.target;
     if (t.dataset.act === "toggle") { const [, item] = itemOf(t); if (!item) return; item.done = t.checked; touch(); renderDash(); }
-    else if (t.dataset.k === "status" || t.dataset.k === "due") renderDash();
+    else if (t.dataset.act === "onsite") {
+      const [, item] = itemOf(t); if (!item || !state) return;
+      if (t.checked) { state.projects.push({ id: item.id, title: { ja: "", en: item.title }, desc: { ja: "", en: "" }, url: "", tags: "", status: item.status }); markDirty(); }
+      else unlink(item.id);
+      renderDash();
+      if (t.checked) $(`#dashBody [data-id="${item.id}"] .pub input`)?.focus();
+    }
+    else if (t.dataset.k === "status") {
+      const [, item] = itemOf(t); const i = item ? siteIdx(item.id) : -1;
+      if (i >= 0) { state.projects[i].status = item.status; markDirty(); }
+      renderDash();
+    }
+    else if (t.dataset.k === "due") renderDash();
   });
   $("#dashBody").addEventListener("toggle", e => { if (e.target.id === "doneBox") doneOpen = e.target.open; }, true);
   $("#dashBody").addEventListener("click", e => {
     const b = e.target.closest("button[data-act]"); if (!b) return;
     if (b.dataset.act === "del") {
       const [arr, item] = itemOf(b); if (!item) return;
-      snapshot(); arr.splice(arr.indexOf(item), 1); touch(); renderDash();
+      snapshot(); arr.splice(arr.indexOf(item), 1);
+      if (b.closest("[data-kind=projects]")) unlink(item.id);
+      touch(); renderDash();
     } else if (b.dataset.act === "cleardone") {
       snapshot(); notes.reminders = notes.reminders.filter(r => !r.done); touch(); renderDash();
     } else if (b.dataset.act === "newnote") {
@@ -405,7 +468,8 @@
   function showTab(name) {
     document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-current", b.dataset.tab === name ? "page" : "false"));
     $("#dash").hidden = name !== "dash"; $("#editor").hidden = name !== "site"; $("#savebar").hidden = name !== "site";
-    if (name === "site" && !siteLoaded) loadSite();
+    if (name === "site") { if (!siteLoaded) loadSite(); else renderForm(); }
+    if (name === "dash" && notes) renderDash();
   }
   $("#tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (b) showTab(b.dataset.tab); });
 
@@ -420,12 +484,12 @@
     token = tok; lastActive = Date.now();
     $("#login").hidden = true; $("#tabs").hidden = false; $("#lock").hidden = false;
     $("#lock").textContent = usingVault ? "Lock" : "Sign out";
-    showTab("dash"); loadNotes();
+    showTab("dash"); loadNotes(); loadSite();
   }
   async function lock(msg) {
     if (nDirty || saving) { await saveNotes(); }
     token = ""; notes = null; notesSha = null; state = null; sha = ""; siteLoaded = false; dirty = false; nDirty = false; conflict = false;
-    $("#dashBody").innerHTML = ""; $("#form").innerHTML = ""; setDash(""); setStatus("");
+    $("#dashBody").innerHTML = ""; $("#form").innerHTML = ""; setDash(""); setStatus(""); updatePub();
     if (!usingVault) try { sessionStorage.removeItem(SESSION); } catch {}
     showLogin(msg);
   }
@@ -473,7 +537,8 @@
   $("#lock").addEventListener("click", () => {
     if (dirty && !lockArmed) {
       lockArmed = true; $("#lock").textContent = "Click again to lock";
-      showTab("site"); setStatus("You have unsaved website changes. Locking now throws them away.", "err"); return;
+      say("#pubMsg", "Website changes aren't published. Locking now throws them away.", "err");
+      setStatus("You have unsaved website changes. Locking now throws them away.", "err"); return;
     }
     lockArmed = false;
     lock(usingVault ? "Locked." : "Signed out. The token was removed from this tab.");

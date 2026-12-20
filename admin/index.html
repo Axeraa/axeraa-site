@@ -148,12 +148,28 @@ textarea{min-height:80px;resize:vertical}
 .cardfoot select{width:auto;flex:0 0 auto;font-size:14px;padding:6px 8px;background:var(--bg)}
 .cardfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 4px 0;margin-top:auto}
 .card[data-status=done] .title{color:var(--mute)}
+.onsite{display:flex;align-items:center;gap:8px;margin:2px 10px 6px;color:var(--soft);font-size:14px;cursor:pointer;min-height:36px}
+.onsite input{width:18px;height:18px;margin:0;accent-color:var(--acc)}
+.pub{border-top:1px solid var(--rule);margin:2px 4px 8px;padding-top:8px}
+.pub .hint{margin:0 0 8px;font-size:13px}
+.pf2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 8px}
+.pf{margin-bottom:8px}
+.pf label{font-size:12px;margin-bottom:2px}
+.pf label b{color:var(--soft);font-weight:500}
+.pf input,.pf textarea{font-size:14px;padding:6px 8px;background:var(--bg)}
+.pf textarea{min-height:56px;resize:vertical;overflow:auto;color:var(--ink)}
+.pubbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--field)}
+.pubbar .status{margin:0;flex:1 1 220px}
 </style>
   <section class="dash" id="dash" hidden>
     <div class="dashbar">
       <p class="status" id="dashStatus" role="status"></p>
       <button class="btn sm" id="undo" type="button" hidden>Undo delete</button>
       <button class="btn sm" id="dashAct" type="button" hidden></button>
+    </div>
+    <div class="pubbar" id="pubBar" hidden>
+      <p class="status" id="pubMsg" role="status"></p>
+      <button class="btn sm primary" id="publish" type="button">Publish to website</button>
     </div>
     <div id="dashBody"></div>
   </section>
