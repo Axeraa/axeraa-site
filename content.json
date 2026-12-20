@@ -5,8 +5,16 @@
     "ja": "内心では自分のことが嫌い。音楽とかピアノをやってます。Linuxは、面倒を起こしてないときならいいやつ。",
     "en": "I internally hate myself, I do music/piano stuff, and linux is better when it's not being a pain in the ass."
   },
+  "tagline": {
+    "ja": "どこにでもいるハイエナ系男の娘、Linux好き、クラシック音楽好き、ポンコツピアニスト。",
+    "en": "Your average yeen femboy, linux enjoyer, classical music enthusiast & idiot pianist."
+  },
   "background": "bg.webp",
   "labels": {
+    "about": {
+      "ja": "プロフィール",
+      "en": "About"
+    },
     "projects": {
       "ja": "プロジェクト",
       "en": "Projects"
@@ -28,6 +36,28 @@
       "en": "Elsewhere"
     }
   },
+  "about": [
+    {
+      "label": {
+        "ja": "言語",
+        "en": "Languages"
+      },
+      "value": {
+        "ja": "英語・日本語（どちらも流暢）",
+        "en": "English and 日本語, fluent in both"
+      }
+    },
+    {
+      "label": {
+        "ja": "仕事",
+        "en": "Work"
+      },
+      "value": {
+        "ja": "サイバーセキュリティとエンジニアリングの仕事をしたり、かじったりしています。",
+        "en": "I dabble/work in cybersec & engineering."
+      }
+    }
+  ],
   "projects": [],
   "credentials": [
     {
