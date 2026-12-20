@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Axera admin</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="claude:search" content="Admin panel for Axera's personal site. Sign in with a GitHub token, edit every piece of the site's content in Japanese and English, preview it, and save it back to the GitHub repository. A small content editor, like a headless CMS.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#15171b;--field:#1c1f24;--ink:#ecebe7;--soft:#c9c8c3;--mute:#8d929b;--rule:#2a2e35;--acc:#9ec1ff;--bad:#ff9a8a;--sans:"IBM Plex Sans JP","IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration-color:var(--acc);text-underline-offset:.22em}
+a:hover{color:var(--acc)}
+.wrap{max-width:920px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+h1,h2,h3{line-height:1.2;margin:0}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:20px 0;border-bottom:1px solid var(--rule)}
+.bar h1{font-size:22px;font-weight:600}
+.bar h1 span{color:var(--mute);font-weight:400}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--rule);background:transparent;color:var(--ink);font:500 15px var(--sans);cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:var(--mute)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.primary:hover{background:#fff}
+.btn.sm{min-height:36px;padding:0 10px;font-size:14px}
+.btn.danger:hover{border-color:var(--bad);color:var(--bad)}
+.links{display:flex;gap:8px;flex-wrap:wrap}
+</style>
+<header class="wrap bar">
+  <h1>Axera <span>admin</span></h1>
+  <div class="links">
+    <a class="btn" href="../">View site</a>
+    <button class="btn" id="signout" type="button" hidden>Sign out</button>
+  </div>
+</header>
+
+<style>
+.login{max-width:560px;padding:48px 0}
+.login h2{font-size:28px;margin-bottom:12px}
+.login p{color:var(--soft)}
+.login ol{color:var(--soft);padding-left:1.2em}
+.login li{margin:4px 0}
+.check{display:flex;gap:10px;align-items:center;margin:14px 0 20px;color:var(--soft)}
+.check input{width:20px;height:20px;accent-color:var(--acc)}
+label{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
+input,textarea,select{width:100%;background:var(--field);border:1px solid var(--rule);color:var(--ink);font:16px/1.5 var(--sans);padding:10px 12px;border-radius:6px}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--acc);outline-offset:0;border-color:transparent}
+textarea{min-height:80px;resize:vertical}
+.mono{font-family:var(--mono)}
+.status{font-size:14px;color:var(--mute);min-height:1.6em;margin:12px 0 0}
+.status.err{color:var(--bad)}
+.status.ok{color:var(--acc)}
+</style>
+<main class="wrap">
+  <section class="login" id="login">
+    <h2>Sign in</h2>
+    <p>Changes save straight to the Axeraa/axeraa-site repository on GitHub, so this panel needs a GitHub token that can write to that one repo.</p>
+    <ol>
+      <li>Open <a href="https://github.com/settings/personal-access-tokens/new">GitHub's new fine-grained token page</a>.</li>
+      <li>Under Repository access, choose Only select repositories and pick axeraa-site.</li>
+      <li>Under Permissions, set Contents to Read and write. Nothing else is needed.</li>
+      <li>Generate the token, copy it, and paste it below.</li>
+    </ol>
+    <form id="loginForm">
+      <label for="token">GitHub token</label>
+      <input id="token" name="token" type="password" autocomplete="off" spellcheck="false" class="mono" required>
+      <div class="check"><input id="remember" type="checkbox"><label for="remember" style="margin:0;color:inherit;font-size:15px">Remember on this device</label></div>
+      <button class="btn primary" type="submit">Sign in</button>
+    </form>
+    <p class="status" id="loginStatus" role="status"></p>
+    <p class="status">The token stays in this browser. It's only sent to GitHub.</p>
+  </section>
+
+<style>
+.editor{padding:8px 0 24px}
+.sec{border-top:1px solid var(--rule);padding:28px 0}
+.sec:first-child{border-top:0}
+.sec>h2{font-size:20px;font-weight:600;margin-bottom:4px}
+.sec>.hint{margin:0 0 18px}
+.hint{color:var(--mute);font-size:14px}
+.field{margin-bottom:14px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}
+.pair label b{color:var(--ink);font-weight:500}
+.listhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:6px 0 12px}
+.listhead h3{font-size:16px;font-weight:500;color:var(--soft)}
+.item{border:1px solid var(--rule);border-radius:8px;padding:14px 16px 2px;margin-bottom:12px}
+.itemhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.itemhead b{font-weight:500;color:var(--soft)}
+.itemhead span{display:flex;gap:6px;flex-wrap:wrap}
+details summary{cursor:pointer;color:var(--soft);min-height:44px;display:flex;align-items:center}
+@media(max-width:640px){.pair{grid-template-columns:minmax(0,1fr)}}
+</style>
+  <section class="editor" id="editor" hidden>
+    <form id="form" autocomplete="off"></form>
+  </section>
+</main>
+
+<style>
+.savebar{position:sticky;bottom:0;background:rgba(21,23,27,.96);border-top:1px solid var(--rule);backdrop-filter:blur(6px)}
+.savebar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px clamp(16px,4vw,40px)}
+.savebar .status{margin:0;flex:1 1 220px}
+</style>
+<div class="savebar" id="savebar" hidden>
+  <div class="wrap">
+    <p class="status" id="status" role="status"></p>
+    <a class="btn" id="previewBtn" href="../?preview" target="_blank" rel="noopener">Preview</a>
+    <button class="btn" id="discard" type="button">Discard changes</button>
+    <button class="btn primary" id="save" type="button">Save</button>
+  </div>
+</div>
+
+<script>
+{
+  const OWNER = "Axeraa", REPO = "axeraa-site", FILE = "content.json", BRANCH = "main";
+  const API = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${FILE}`;
+  const $ = s => document.querySelector(s);
+  const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+  const BLANK = {
+    "projects": { title:{ja:"",en:""}, desc:{ja:"",en:""}, url:"", tags:"" },
+    "music.releases": { title:"", year:"", url:"" },
+    "setup": { label:{ja:"",en:""}, value:"" },
+    "links": { name:"", url:"", copy:"", note:{ja:"",en:""} }
+  };
+
+  let token = "", sha = "", state = null, dirty = false, discardArmed = false;
+
+  // ---------- helpers ----------
+  const enc = s => { let bin = ""; for (const b of new TextEncoder().encode(s)) bin += String.fromCharCode(b); return btoa(bin); };
+  const dec = b => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g, "")), c => c.charCodeAt(0)));
+  const get = p => p.split(".").reduce((o, k) => o == null ? undefined : o[k], state);
+  const set = (p, v) => {
+    const ks = p.split("."); let o = state;
+    ks.slice(0, -1).forEach((k, i) => { if (o[k] == null || typeof o[k] !== "object") o[k] = /^\d+$/.test(ks[i + 1]) ? [] : {}; o = o[k]; });
+    o[ks[ks.length - 1]] = v;
+  };
+  const fid = p => "f-" + p.replace(/\./g, "-");
+  function setStatus(msg, kind) { const el = $("#status"); el.textContent = msg; el.className = "status" + (kind ? " " + kind : ""); }
+  function setLoginStatus(msg, kind) { const el = $("#loginStatus"); el.textContent = msg; el.className = "status" + (kind ? " " + kind : ""); }
+  function markDirty() {
+    dirty = true; discardArmed = false; $("#discard").textContent = "Discard changes";
+    setStatus("Unsaved changes");
+    try { localStorage.setItem("axera-draft", JSON.stringify(state)); } catch {}
+  }
+
+  async function gh(method, body) {
+    const r = await fetch(method === "GET" ? `${API}?ref=${BRANCH}` : API, {
+      method, cache: "no-store",
+      headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", ...(body ? { "Content-Type": "application/json" } : {}) },
+      body: body ? JSON.stringify(body) : undefined
+    });
+    if (!r.ok) { const e = new Error("HTTP " + r.status); e.status = r.status; try { e.detail = (await r.json()).message; } catch {} throw e; }
+    return r.json();
+  }
+
+  // ---------- form pieces ----------
+  function txt(p, label, o = {}) {
+    return `<div class="field"><label for="${fid(p)}">${label}</label><input id="${fid(p)}" data-p="${p}" type="${o.type || "text"}" value="${esc(get(p))}"${o.ph ? ` placeholder="${esc(o.ph)}"` : ""}${o.mono ? ` class="mono"` : ""}></div>`;
+  }
+  function area(p, label) {
+    return `<div class="field"><label for="${fid(p)}">${label}</label><textarea id="${fid(p)}" data-p="${p}">${esc(get(p))}</textarea></div>`;
+  }
+  function bi(p, label, long) {
+    const one = (l, name) => long ? area(`${p}.${l}`, `${label} <b>${name}</b>`) : txt(`${p}.${l}`, `${label} <b>${name}</b>`);
+    return `<div class="pair">${one("ja", "日本語")}${one("en", "English")}</div>`;
+  }
+  function sel(p, label, opts) {
+    const v = get(p);
+    return `<div class="field"><label for="${fid(p)}">${label}</label><select id="${fid(p)}" data-p="${p}">${opts.map(([val, name]) => `<option value="${val}"${v === val ? " selected" : ""}>${name}</option>`).join("")}</select></div>`;
+  }
+  function list(p, noun, fn) {
+    const arr = get(p) || [];
+    const items = arr.map((_, i) => `
+      <div class="item">
+        <div class="itemhead"><b>${noun[0].toUpperCase() + noun.slice(1)} ${i + 1}</b>
+          <span>
+            <button type="button" class="btn sm" data-move="${p}|${i}|-1"${i === 0 ? " disabled" : ""}>Move up</button>
+            <button type="button" class="btn sm" data-move="${p}|${i}|1"${i === arr.length - 1 ? " disabled" : ""}>Move down</button>
+            <button type="button" class="btn sm danger" data-del="${p}|${i}">Remove</button>
+          </span>
+        </div>
+        ${fn(`${p}.${i}`)}
+      </div>`).join("");
+    return `<div class="listhead"><h3>${arr.length} ${noun}${arr.length === 1 ? "" : "s"}</h3><button type="button" class="btn sm" data-add="${p}">Add ${noun}</button></div>
+      ${items || `<p class="hint">None yet. A section with nothing in it is hidden on the site.</p>`}`;
+  }
+
+  function renderForm() {
+    $("#form").innerHTML = `
+      <section class="sec">
+        <h2>General</h2>
+        <p class="hint">The name and line of text at the top of the page.</p>
+        ${txt("name", "Name")}
+        ${bi("intro", "Intro", true)}
+        ${sel("defaultLang", "Language visitors see first", [["ja", "日本語"], ["en", "English"]])}
+        ${bi("footer", "Footer")}
+      </section>
+      <section class="sec">
+        <h2>Section titles</h2>
+        <p class="hint">The small labels on the left of each section.</p>
+        ${bi("labels.projects", "Projects")}${bi("labels.music", "Music")}${bi("labels.setup", "Setup")}${bi("labels.links", "Links")}
+      </section>
+      <section class="sec">
+        <h2>Projects</h2>
+        ${list("projects", "project", p => bi(p + ".title", "Title") + bi(p + ".desc", "Description", true) + `<div class="pair">${txt(p + ".url", "Link (optional)", { type: "url", ph: "https://" })}${txt(p + ".tags", "Tags (optional)", { ph: "Python, Linux" })}</div>`)}
+      </section>
+      <section class="sec">
+        <h2>Music</h2>
+        ${bi("music.text", "Text", true)}
+        <div class="pair">${txt("music.url", "Spotify link", { type: "url", ph: "https://open.spotify.com/…" })}<div></div></div>
+        ${bi("music.linkText", "Link text")}
+        ${list("music.releases", "release", p => `<div class="pair">${txt(p + ".title", "Title")}${txt(p + ".year", "Year (optional)")}</div>${txt(p + ".url", "Link (optional)", { type: "url", ph: "https://" })}`)}
+      </section>
+      <section class="sec">
+        <h2>Setup</h2>
+        ${list("setup", "item", p => bi(p + ".label", "Label") + txt(p + ".value", "Value", { mono: true, ph: "CachyOS" }))}
+      </section>
+      <section class="sec">
+        <h2>Links</h2>
+        <p class="hint">Give a link, or a username for visitors to copy (like a Discord name).</p>
+        ${list("links", "link", p => txt(p + ".name", "Name", { ph: "GitHub" }) + `<div class="pair">${txt(p + ".url", "Link", { type: "url", ph: "https://" })}${txt(p + ".copy", "Or username to copy", { mono: true, ph: ".axera" })}</div>` + bi(p + ".note", "Note (optional)"))}
+      </section>
+      <section class="sec">
+        <h2>Raw JSON</h2>
+        <details id="rawBox">
+          <summary>Edit the content file directly</summary>
+          <div class="field"><label for="raw">content.json</label><textarea id="raw" class="mono" rows="18" spellcheck="false"></textarea></div>
+          <button type="button" class="btn sm" id="applyRaw">Apply JSON</button>
+          <p class="status" id="rawStatus"></p>
+        </details>
+      </section>`;
+  }
+
+  // ---------- events ----------
+  $("#form").addEventListener("input", e => {
+    const p = e.target.dataset.p; if (!p) return;
+    set(p, e.target.value); markDirty();
+  });
+  $("#form").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.add) {
+      const arr = get(b.dataset.add) || []; arr.push(structuredClone(BLANK[b.dataset.add])); set(b.dataset.add, arr);
+      markDirty(); renderForm();
+      const items = document.querySelectorAll(`[data-p^="${b.dataset.add}.${arr.length - 1}."]`); if (items[0]) items[0].focus();
+    } else if (b.dataset.del) {
+      const [p, i] = b.dataset.del.split("|"); get(p).splice(+i, 1); markDirty(); renderForm();
+    } else if (b.dataset.move) {
+      const [p, i, d] = b.dataset.move.split("|"), arr = get(p), a = +i, z = a + +d;
+      if (z < 0 || z >= arr.length) return;
+      [arr[a], arr[z]] = [arr[z], arr[a]]; markDirty(); renderForm();
+    } else if (b.id === "applyRaw") {
+      try { state = JSON.parse($("#raw").value); markDirty(); renderForm(); setStatus("Applied the JSON. Save to publish it."); }
+      catch (err) { const s = $("#rawStatus"); s.textContent = "That isn't valid JSON: " + err.message; s.className = "status err"; }
+    }
+  });
+  $("#form").addEventListener("toggle", e => {
+    if (e.target.id === "rawBox" && e.target.open) $("#raw").value = JSON.stringify(state, null, 2);
+  }, true);
+
+  async function load() {
+    const d = await gh("GET");
+    sha = d.sha; state = JSON.parse(dec(d.content)); dirty = false;
+    try { localStorage.setItem("axera-draft", JSON.stringify(state)); } catch {}
+    renderForm();
+  }
+
+  async function connect() {
+    setLoginStatus("Signing in…");
+    try {
+      await load();
+      $("#login").hidden = true; $("#editor").hidden = false; $("#savebar").hidden = false; $("#signout").hidden = false;
+      setStatus("Up to date with the live site");
+    } catch (e) {
+      const why = e.status === 401 ? "GitHub rejected that token. Check that you copied all of it and that it hasn't expired."
+        : e.status === 403 || e.status === 404 ? "That token can't see content.json in Axeraa/axeraa-site. Make sure it has access to that repo with Contents set to Read and write."
+        : "Couldn't reach GitHub (" + (e.detail || e.message) + "). Try again in a moment.";
+      setLoginStatus(why, "err");
+      $("#login").hidden = false; $("#editor").hidden = true; $("#savebar").hidden = true;
+    }
+  }
+
+  $("#loginForm").addEventListener("submit", e => {
+    e.preventDefault();
+    token = $("#token").value.trim(); if (!token) return;
+    try {
+      if ($("#remember").checked) { localStorage.setItem("axera-token", token); sessionStorage.removeItem("axera-token"); }
+      else { sessionStorage.setItem("axera-token", token); localStorage.removeItem("axera-token"); }
+    } catch {}
+    $("#token").value = "";
+    connect();
+  });
+
+  $("#signout").addEventListener("click", () => {
+    try { localStorage.removeItem("axera-token"); sessionStorage.removeItem("axera-token"); } catch {}
+    token = ""; state = null; dirty = false;
+    $("#login").hidden = false; $("#editor").hidden = true; $("#savebar").hidden = true; $("#signout").hidden = true;
+    setLoginStatus("Signed out. The token was removed from this browser.");
+  });
+
+  $("#save").addEventListener("click", async () => {
+    if (!dirty) { setStatus("Nothing to save. Everything matches the live site."); return; }
+    const btn = $("#save"); btn.disabled = true; setStatus("Saving…");
+    try {
+      const r = await gh("PUT", { message: "Update site content from admin panel", content: enc(JSON.stringify(state, null, 2) + "\n"), sha, branch: BRANCH });
+      sha = r.content.sha; dirty = false;
+      setStatus("Saved. The live site updates in about a minute.", "ok");
+    } catch (e) {
+      setStatus(e.status === 409 || e.status === 422
+        ? "Not saved: the file on GitHub changed since you opened it. Copy anything you need from Raw JSON, then discard and try again."
+        : e.status === 401 || e.status === 403 ? "Not saved: GitHub refused the token. Sign out and sign in with a token that has Contents: Read and write."
+        : "Not saved: " + (e.detail || e.message), "err");
+    } finally { btn.disabled = false; }
+  });
+
+  $("#discard").addEventListener("click", async () => {
+    if (dirty && !discardArmed) { discardArmed = true; $("#discard").textContent = "Click again to discard"; return; }
+    discardArmed = false; $("#discard").textContent = "Discard changes";
+    setStatus("Reloading from GitHub…");
+    try { await load(); setStatus("Up to date with the live site"); } catch (e) { setStatus("Couldn't reload: " + (e.detail || e.message), "err"); }
+  });
+
+  addEventListener("beforeunload", e => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+
+  try { token = sessionStorage.getItem("axera-token") || localStorage.getItem("axera-token") || ""; } catch {}
+  if (token) connect();
+}
+</script>
+</body>
+</html>
