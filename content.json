@@ -72,6 +72,20 @@
       "url": "",
       "tags": "Linux, Python, C++",
       "status": "idea"
+    },
+    {
+      "id": "5erpm6q20ee1",
+      "title": {
+        "ja": "Self-hosted Movie // Cloud Server",
+        "en": "Self-hosted Movie // Cloud Server"
+      },
+      "desc": {
+        "ja": "",
+        "en": ""
+      },
+      "url": "",
+      "tags": "Python, Html, RHEL",
+      "status": "idea"
     }
   ],
   "credentials": [
