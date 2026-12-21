@@ -58,7 +58,22 @@
       }
     }
   ],
-  "projects": [],
+  "projects": [
+    {
+      "id": "1epns211u1zlzc",
+      "title": {
+        "ja": "Linux Macro // like terminator",
+        "en": "Linux Macro // like terminator"
+      },
+      "desc": {
+        "ja": "",
+        "en": ""
+      },
+      "url": "",
+      "tags": "Linux, python",
+      "status": "idea"
+    }
+  ],
   "credentials": [
     {
       "title": {
