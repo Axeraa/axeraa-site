@@ -44,7 +44,15 @@ a:hover{color:var(--acc)}
 <p class="preview" id="preview" hidden>Preview of unsaved changes from the admin panel</p>
 <style>
 .preview{margin:0;background:var(--acc);color:#0c1220;font-size:14px;padding:8px 16px;text-align:center}
-.top{display:flex;justify-content:flex-end;padding-top:16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:4px 16px;padding-top:16px}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 18px}
+.nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--mute);font-size:14px;text-decoration:none;text-shadow:0 1px 8px #000}
+.nav a:hover{color:var(--ink)}
+.nav a:hover,.nav a:focus-visible{text-decoration:underline;text-decoration-color:var(--acc)}
+.lang{margin-left:auto}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.row{scroll-margin-top:12px}
 .lang{background:none;border:0;color:var(--mute);font:500 14px var(--sans);min-height:44px;padding:0 4px;cursor:pointer;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:.3em}
 .lang:hover{color:var(--ink)}
 .hero{padding:clamp(40px,11vh,130px) 0 clamp(48px,9vh,100px)}
@@ -55,6 +63,7 @@ h1{font-size:clamp(68px,15vw,156px);font-weight:700;letter-spacing:-.04em;line-h
 .tag:empty{display:none}
 </style>
 <header class="wrap top">
+  <nav class="nav" id="nav" aria-label="セクション"><ul></ul></nav>
   <button class="lang" id="lang" type="button" lang="en" aria-label="Switch to English">EN</button>
 </header>
 <main class="wrap">

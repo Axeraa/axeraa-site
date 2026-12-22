@@ -3,8 +3,8 @@
   const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const safeUrl = u => { u = String(u || "").trim(); return /^(https?:|mailto:)/i.test(u) ? u : ""; };
   const UI = {
-    ja: { sw:"EN", swLabel:"Switch to English", swLang:"en", copy:"コピー", copied:"コピーした", status:{ idea:"アイデア", doing:"進行中", done:"完成" } },
-    en: { sw:"日本語", swLabel:"日本語に切り替え", swLang:"ja", copy:"Copy", copied:"Copied", status:{ idea:"Idea", doing:"In progress", done:"Done" } }
+    ja: { sw:"EN", swLabel:"Switch to English", swLang:"en", copy:"コピー", copied:"コピーした", nav:"セクション", status:{ idea:"アイデア", doing:"進行中", done:"完成" } },
+    en: { sw:"日本語", swLabel:"日本語に切り替え", swLang:"ja", copy:"Copy", copied:"Copied", nav:"Sections", status:{ idea:"Idea", doing:"In progress", done:"Done" } }
   };
   const FALLBACK = { defaultLang:"ja", name:"Axera", intro:{ ja:$("#intro").textContent, en:"" }, labels:{}, footer:{ ja:"© 2026 Axera", en:"© 2026 Axera" } };
 
@@ -62,6 +62,12 @@
       section("music", L.music, music) +
       section("setup", L.setup, setup ? `<dl class="setup">${setup}</dl>` : "") +
       section("links", L.links, links ? `<ul class="links">${links}</ul>` : "");
+
+    // Section links at the top, built from whichever sections actually have content.
+    const nav = $("#nav");
+    nav.setAttribute("aria-label", ui.nav);
+    nav.querySelector("ul").innerHTML = [...document.querySelectorAll("#sections section.row")]
+      .map(s => `<li><a href="#${s.id}">${esc(s.querySelector("h2").textContent)}</a></li>`).join("");
 
     const bg = C.background === undefined ? "bg.webp" : String(C.background || "").trim();
     document.body.style.setProperty("--art", bg && /^(https?:\/\/|[\w.\/-]+$)/.test(bg) ? `url("${bg.replace(/["\\]/g, "")}")` : "none");
