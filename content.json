@@ -104,8 +104,73 @@
     },
     {
       "title": {
+        "ja": "Professional Engineer (PE), Mechanical",
+        "en": "Professional Engineer (PE), Mechanical"
+      },
+      "note": {
+        "ja": "",
+        "en": ""
+      },
+      "issuer": "",
+      "year": "",
+      "url": ""
+    },
+    {
+      "title": {
+        "ja": "Fundamentals of Engineering (FE)",
+        "en": "Fundamentals of Engineering (FE)"
+      },
+      "note": {
+        "ja": "",
+        "en": ""
+      },
+      "issuer": "NCEES",
+      "year": "",
+      "url": ""
+    },
+    {
+      "title": {
+        "ja": "Airframe and Powerplant (A&P) Mechanic Certificate",
+        "en": "Airframe and Powerplant (A&P) Mechanic Certificate"
+      },
+      "note": {
+        "ja": "",
+        "en": ""
+      },
+      "issuer": "FAA",
+      "year": "",
+      "url": ""
+    },
+    {
+      "title": {
+        "ja": "Designated Engineering Representative (DER), Powerplant",
+        "en": "Designated Engineering Representative (DER), Powerplant"
+      },
+      "note": {
+        "ja": "",
+        "en": ""
+      },
+      "issuer": "FAA",
+      "year": "",
+      "url": ""
+    },
+    {
+      "title": {
         "ja": "Cisco Certified Network Associate (CCNA)",
         "en": "Cisco Certified Network Associate (CCNA)"
+      },
+      "note": {
+        "ja": "",
+        "en": ""
+      },
+      "issuer": "Cisco",
+      "year": "",
+      "url": ""
+    },
+    {
+      "title": {
+        "ja": "CCNA Cybersecurity",
+        "en": "CCNA Cybersecurity"
       },
       "note": {
         "ja": "",
@@ -130,14 +195,14 @@
     },
     {
       "title": {
-        "ja": "Google IT Support Professional Certificate",
-        "en": "Google IT Support Professional Certificate"
+        "ja": "CompTIA Cybersecurity Analyst (CySA+)",
+        "en": "CompTIA Cybersecurity Analyst (CySA+)"
       },
       "note": {
         "ja": "",
         "en": ""
       },
-      "issuer": "Google",
+      "issuer": "CompTIA",
       "year": "",
       "url": ""
     },
@@ -151,6 +216,32 @@
         "en": ""
       },
       "issuer": "EC-Council",
+      "year": "",
+      "url": ""
+    },
+    {
+      "title": {
+        "ja": "Global Industrial Cyber Security Professional (GICSP)",
+        "en": "Global Industrial Cyber Security Professional (GICSP)"
+      },
+      "note": {
+        "ja": "",
+        "en": ""
+      },
+      "issuer": "GIAC",
+      "year": "",
+      "url": ""
+    },
+    {
+      "title": {
+        "ja": "Google IT Support Professional Certificate",
+        "en": "Google IT Support Professional Certificate"
+      },
+      "note": {
+        "ja": "",
+        "en": ""
+      },
+      "issuer": "Google",
       "year": "",
       "url": ""
     }
