@@ -91,6 +91,10 @@ a:hover{color:#cc0000}
 .b2{background:linear-gradient(#fff,#c9d6ff);color:#0a246a}
 .b3{background:#000;color:#ffe14d}
 .b4{background:linear-gradient(var(--pink),var(--violet));color:#fff}
+.b88img{display:block;width:88px;height:31px;image-rendering:pixelated}
+.mascot{text-align:center;padding:4px!important}
+.mascot img{max-width:100%;height:auto}
+.wall{display:block;width:100%;height:auto;border:1px solid #000}
 
 /* Content inside windows */
 #intro{margin:0;font-size:14px}
@@ -159,6 +163,11 @@ a:hover{color:#cc0000}
         <span class="b88 b2">KDE<br>PLASMA</span>
         <span class="b88 b3">日本語<br>OK!</span>
         <span class="b88 b4">YEEN<br>POWER</span>
+        <img class="b88img" src="chrome-evil.gif" width="88" height="31" alt="">
+      </div>
+      <div class="win">
+        <p class="cap">Dance!</p>
+        <div class="inner mascot"><img src="penguin.webp" width="220" height="129" alt="A dancing penguin"></div>
       </div>
     </aside>
 
@@ -168,6 +177,10 @@ a:hover{color:#cc0000}
         <div class="inner"><p id="intro">内心、自分のことが大嫌い。音楽とかピアノやってる。Linuxはクソめんどくさくない時なら最高。</p></div>
       </section>
       <div id="sections"></div>
+      <section class="win" aria-labelledby="tux-cap">
+        <h2 class="cap" id="tux-cap">Linux &gt; Windows</h2>
+        <div class="inner"><img class="wall" src="tux.webp" width="600" height="330" alt="Tux, the Linux penguin, peeing on the Windows logo"></div>
+      </section>
     </main>
   </div>
 
