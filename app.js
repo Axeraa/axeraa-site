@@ -51,8 +51,9 @@
     const links = (C.links || []).filter(l => l.name).map(l => {
       const u = safeUrl(l.url), note = t(l.note);
       const noteHtml = note ? `<span class="meta">${esc(note)}</span>` : "";
-      if (l.copy) return `<li><span class="ln">${esc(l.name)}</span><span class="handle">${esc(l.copy)}</span><button type="button" class="copy" data-copy="${esc(l.copy)}">${ui.copy}</button>${noteHtml}</li>`;
-      return `<li>${u ? `<a class="ln" href="${esc(u)}">${esc(l.name)}</a>` : `<span class="ln">${esc(l.name)}</span>`}${noteHtml}</li>`;
+      const nameHtml = u ? `<a class="ln" href="${esc(u)}">${esc(l.name)}</a>` : `<span class="ln">${esc(l.name)}</span>`;
+      if (l.copy) return `<li>${nameHtml}<span class="handle">${esc(l.copy)}</span><button type="button" class="copy" data-copy="${esc(l.copy)}">${ui.copy}</button>${noteHtml}</li>`;
+      return `<li>${nameHtml}${noteHtml}</li>`;
     }).join("");
 
     // PGP: fingerprint (with a copy button) and a link to the public key file in the site.
