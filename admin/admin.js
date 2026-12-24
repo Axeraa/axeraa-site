@@ -150,9 +150,11 @@
         ${list("setup", "item", p => bi(p + ".label", "Label") + txt(p + ".value", "Value", { mono: true, ph: "CachyOS" }))}
       </section>
       <section class="sec">
-        <h2>Links</h2>
+        <h2>Contact & links</h2>
         <p class="hint">Give a link, or a username for visitors to copy (like a Discord name).</p>
         ${list("links", "link", p => txt(p + ".name", "Name", { ph: "GitHub" }) + `<div class="pair">${txt(p + ".url", "Link", { type: "url", ph: "https://" })}${txt(p + ".copy", "Or username to copy", { mono: true, ph: ".axera" })}</div>` + bi(p + ".note", "Note (optional)"))}
+        <div class="pair">${txt("pgp.fingerprint", "PGP fingerprint", { mono: true, ph: "9886 097D B733 E900 ..." })}${txt("pgp.key", "PGP public key file or link", { mono: true, ph: "pgp.asc" })}</div>
+        <p class="hint">The key file itself is pgp.asc in the site's repo. To switch keys, replace that file on GitHub and update the fingerprint here.</p>
       </section>
       <section class="sec">
         <h2>Raw JSON</h2>
