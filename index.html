@@ -6,9 +6,9 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Axera</title>
-<meta name="claude:search" content="A plain, typographic personal homepage for Axera over a dimmed background of Axera's character art: a large name, a short intro, and ruled sections for about, projects, education and certifications, music, desktop setup and links. Japanese by default with a switch to English. Similar to a minimal developer or musician homepage.">
+<meta name="claude:search" content="Axera's personal homepage styled like an early-2000s fan site: a starry tiled background, Windows-2000-style windows with blue title bars, a banner with Axera's character art, a scrolling welcome ticker, a sidebar menu, an under-construction strip and 88x31 buttons. Japanese by default with a switch to English.">
 <meta name="description" content="Your average yeen femboy, linux enjoyer, classical music enthusiast &amp; idiot pianist. Cybersec &amp; engineering.">
-<meta name="theme-color" content="#9ec1ff">
+<meta name="theme-color" content="#0a246a">
 <link rel="icon" href="icon.png" type="image/png">
 <link rel="apple-touch-icon" href="icon.png">
 <meta property="og:type" content="website">
@@ -23,94 +23,160 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=IBM+Plex+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
 <style>
-/* One dark palette, one type family (Plex Sans JP covers Latin + Japanese), Plex Mono only for software names. No cards, no glow: type and rules carry the page. */
-:root{color-scheme:dark;--bg:#000;--ink:#ecebe7;--soft:#c9c8c3;--mute:#8d929b;--rule:rgba(255,255,255,.16);--acc:#9ec1ff;--sans:"IBM Plex Sans JP","IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+/* Early-2000s homepage: starry tiled background, Windows 2000 style windows, pixel type for titles, Verdana/Tahoma for reading. */
+:root{--face:#d4d0c8;--hi:#fff;--lo:#808080;--dk:#404040;--cap1:#0a246a;--cap2:#a6caf0;--link:#0000cc;--visited:#551a8b;--pink:#ff4fa3;--violet:#6b2fbf;
+  --pixel:"DotGothic16","MS Gothic",monospace;
+  --text:Verdana,Tahoma,"DejaVu Sans","MS PGothic","Hiragino Kaku Gothic ProN","IBM Plex Sans JP",sans-serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;--art:url("bg.webp")}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(0,0,0,var(--dim,.6)),rgba(0,0,0,var(--dim,.6))),var(--art) center/cover no-repeat}
-.hero,.row,.foot{text-shadow:0 1px 12px #000,0 0 2px #000}
-a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:1px;text-underline-offset:.24em}
-a:hover{color:var(--acc)}
-:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:2px}
-.wrap{max-width:880px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
-:lang(ja) p,:lang(ja) h1,:lang(ja) h3{word-break:auto-phrase;line-break:strict}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;color:#000;font:13px/1.65 var(--text);overflow-x:clip;
+  background-color:#07071f;
+  background-image:
+    radial-gradient(1.5px 1.5px at 14px 18px,#fff 50%,transparent 51%),
+    radial-gradient(1px 1px at 63px 84px,#c9c3ff 50%,transparent 51%),
+    radial-gradient(2px 2px at 101px 37px,#fff6c4 50%,transparent 51%),
+    radial-gradient(1px 1px at 38px 121px,#fff 50%,transparent 51%),
+    radial-gradient(1px 1px at 132px 140px,#ffb3d9 50%,transparent 51%);
+  background-size:150px 150px}
+html:lang(en) .ja,html:lang(ja) .en{display:none}
+a{color:var(--link)}
+a:visited{color:var(--visited)}
+a:hover{color:#cc0000}
+:focus-visible{outline:2px dotted #000;outline-offset:2px}
+.preview{margin:0;background:#ffffe1;border-bottom:1px solid #000;font-size:12px;padding:6px 12px;text-align:center}
+.page{max-width:800px;margin:16px auto 0;padding:0 8px}
+
+/* Windows 2000 bevels */
+.win,#sections section{background:var(--face);border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);box-shadow:inset -1px -1px var(--lo),inset 1px 1px #dfdfdf;padding:2px;margin:0 0 10px}
+.cap,#sections h2{display:flex;align-items:center;gap:6px;margin:0;background:linear-gradient(90deg,var(--cap1),var(--cap2));color:#fff;font:15px/1.2 var(--pixel);padding:3px 3px 3px 6px;letter-spacing:.02em}
+.cap::before,#sections h2::before{content:"★";color:#ffe14d;font-size:12px}
+.cap::after,#sections h2::after{content:"×";margin-left:auto;width:16px;height:14px;display:grid;place-items:center;background:var(--face);color:#000;font:bold 11px/1 Tahoma,sans-serif;border:1px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);box-shadow:inset -1px -1px var(--lo)}
+.inner,#sections .body{background:#fff;margin:4px;padding:10px 12px;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);box-shadow:inset 1px 1px var(--dk)}
+#sections section{scroll-margin-top:8px}
+
+/* Banner */
+.banner{position:relative;height:200px;background:#000 var(--art) center 28%/cover no-repeat;margin:4px;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+#name{margin:0 0 0 14px;font:64px/1 var(--pixel);color:#fff;letter-spacing:.04em;
+  text-shadow:2px 0 var(--violet),-2px 0 var(--violet),0 2px var(--violet),0 -2px var(--violet),2px 2px var(--violet),-2px -2px var(--violet),2px -2px var(--violet),-2px 2px var(--violet),5px 5px var(--pink)}
+#tag{margin:6px 0 0;background:rgba(0,0,0,.72);color:#fff;font-size:12px;padding:5px 14px}
+#tag:empty{display:none}
+.ticker{margin:0 4px 4px;background:#000;color:#ffe14d;font:14px/1.6 var(--pixel);white-space:nowrap;overflow:hidden;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo)}
+.ticker p{display:inline-block;margin:0;padding-left:100%;animation:scroll 26s linear infinite}
+@keyframes scroll{to{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){.ticker p{animation:none;padding-left:10px}html{scroll-behavior:auto}}
+
+/* Two columns, like a layout table */
+.cols{display:grid;grid-template-columns:200px minmax(0,1fr);gap:10px;align-items:start}
+@media(max-width:720px){.cols{grid-template-columns:minmax(0,1fr)}#name{font-size:48px}.banner{height:170px}}
+
+/* Sidebar */
+.nav ul{list-style:none;margin:0;padding:0}
+.nav li{border-bottom:1px dotted #999}
+.nav li:last-child{border-bottom:0}
+.nav a{display:flex;align-items:center;gap:6px;min-height:30px;font-weight:bold;text-decoration:none}
+.nav a::before{content:"▸";color:var(--pink)}
+.nav a:hover{text-decoration:underline}
+.btn,.copy,.lang{font:12px Tahoma,Verdana,sans-serif;color:#000;background:var(--face);border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);box-shadow:inset -1px -1px var(--lo),inset 1px 1px #dfdfdf;padding:4px 14px;min-height:32px;cursor:pointer}
+.btn:active,.copy:active,.lang:active{border-color:var(--dk) var(--hi) var(--hi) var(--dk);box-shadow:inset 1px 1px var(--lo)}
+.lang{width:100%}
+.hint{font-size:11px;color:#444;margin:6px 0 0}
+.uc{margin:0 0 10px;padding:6px 4px;text-align:center;font:13px/1.3 var(--pixel);color:#000;background:repeating-linear-gradient(-45deg,#ffd400 0 10px,#111 10px 20px);border:2px solid #000}
+.uc span{background:#ffd400;padding:1px 6px}
+.badges{display:grid;grid-template-columns:repeat(2,88px);gap:6px;justify-content:center;margin:0 0 10px}
+.b88{width:88px;height:31px;display:grid;place-items:center;text-align:center;font:11px/1.05 var(--pixel);border:1px solid #000;box-shadow:inset 1px 1px rgba(255,255,255,.6),inset -1px -1px rgba(0,0,0,.4)}
+.b1{background:linear-gradient(#1793d1,#0b4f73);color:#fff}
+.b2{background:linear-gradient(#fff,#c9d6ff);color:#0a246a}
+.b3{background:#000;color:#ffe14d}
+.b4{background:linear-gradient(var(--pink),var(--violet));color:#fff}
+
+/* Content inside windows */
+#intro{margin:0;font-size:14px}
+.item+.item{margin-top:12px;padding-top:12px;border-top:1px dashed #aaa}
+.item h3,.cred h3{font-size:13px;font-weight:bold;margin:0;line-height:1.5}
+.item p{margin:3px 0 0}
+.meta{color:#555;font-size:11px}
+.cred{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 16px;padding:5px 0;border-bottom:1px dotted #aaa}
+.cred:last-child{border-bottom:0}
+.cred h3::before{content:"◆ ";color:var(--violet)}
+.cred p{margin:0 0 0 1.2em;font-size:12px;color:#333}
+.body>p{margin:0 0 8px}
+.body>p:last-child{margin-bottom:0}
+.about,.setup{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);border-collapse:collapse}
+.about div,.setup div{display:contents}
+.about dt,.setup dt,.about dd,.setup dd{padding:4px 8px;border:1px solid #c0c0c0}
+.about dt,.setup dt{background:#eeeeff;font-weight:bold}
+.about dd,.setup dd{margin:0}
+.setup dd{font-family:"Courier New",monospace}
+.rel{margin:0 0 8px;padding-left:20px}
+.links{list-style:none;margin:0;padding:0}
+.links li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:4px 0}
+.ln{font-weight:bold}
+.ln::before{content:"» ";color:var(--pink)}
+.handle{font-family:"Courier New",monospace;background:#ffffe1;border:1px solid #c0c0c0;padding:0 6px}
+.copy{min-height:26px;padding:2px 10px;font-size:11px}
+.pgp{margin-top:10px;padding:8px 10px;background:#f4f4ff;border:1px dashed var(--violet)}
+.pgp p{margin:0}
+.fpr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:2px 0 6px!important}
+.fpr code{font:12px/1.5 "Courier New",monospace;background:#000;color:#3f3;padding:3px 8px;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);white-space:pre-wrap;word-break:break-all}
+
+/* Footer */
+.foot{text-align:center;color:#c9c3ff;font-size:11px;margin:6px 0 24px;line-height:1.8}
+.foot hr{border:0;height:2px;background:linear-gradient(90deg,transparent,var(--pink),#ffe14d,var(--cap2),transparent);margin:0 0 8px}
+#foot{display:inline}
 </style>
 </head>
 <body>
-
 <p class="preview" id="preview" hidden>Preview of unsaved changes from the admin panel</p>
-<style>
-.preview{margin:0;background:var(--acc);color:#0c1220;font-size:14px;padding:8px 16px;text-align:center}
-.top{display:flex;justify-content:space-between;align-items:center;gap:4px 16px;padding-top:16px}
-.nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 18px}
-.nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--mute);font-size:14px;text-decoration:none;text-shadow:0 1px 8px #000}
-.nav a:hover{color:var(--ink)}
-.nav a:hover,.nav a:focus-visible{text-decoration:underline;text-decoration-color:var(--acc)}
-.lang{margin-left:auto}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.row{scroll-margin-top:12px}
-.lang{background:none;border:0;color:var(--mute);font:500 14px var(--sans);min-height:44px;padding:0 4px;cursor:pointer;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:.3em}
-.lang:hover{color:var(--ink)}
-.hero{padding:clamp(40px,11vh,130px) 0 clamp(48px,9vh,100px)}
-h1{font-size:clamp(68px,15vw,156px);font-weight:700;letter-spacing:-.04em;line-height:.92;margin:0}
-.intro{font-size:clamp(20px,2.4vw,26px);line-height:1.55;max-width:26em;margin:28px 0 0}
-:lang(ja) .intro{max-width:19em;line-height:1.7}
-.tag{font-size:clamp(16px,1.6vw,18px);color:var(--soft);max-width:34em;margin:14px 0 0}
-.tag:empty{display:none}
-</style>
-<header class="wrap top">
-  <nav class="nav" id="nav" aria-label="セクション"><ul></ul></nav>
-  <button class="lang" id="lang" type="button" lang="en" aria-label="Switch to English">EN</button>
-</header>
-<main class="wrap">
-  <div class="hero">
-    <h1 id="name">Axera</h1>
-    <p class="intro" id="intro">内心、自分のことが大嫌い。音楽とかピアノやってる。Linuxはクソめんどくさくない時なら最高。</p>
-    <p class="tag" id="tag">どこにでもいるハイエナ系男の娘、Linux好き、クラシック音楽好き、ポンコツピアニスト。</p>
+
+<div class="page">
+  <header class="win">
+    <p class="cap"><span class="ja">Axeraのホームページ</span><span class="en">Axera's Homepage</span></p>
+    <div class="banner">
+      <h1 id="name">Axera</h1>
+      <p id="tag">ただのハイエナ系フェムボーイ。Linux好き、クラシック音楽好き、ポンコツピアニスト。</p>
+    </div>
+    <div class="ticker" aria-hidden="true"><p><span class="ja">★ ようこそ、Axeraのホームページへ！ ★ ゆっくりしていってね ★ 日本語 / English どっちもOK ★</span><span class="en">★ Welcome to Axera's homepage! ★ Thanks for stopping by ★ 日本語 / English both OK ★</span></p></div>
+  </header>
+
+  <div class="cols">
+    <aside>
+      <div class="win">
+        <p class="cap"><span class="ja">メニュー</span><span class="en">Menu</span></p>
+        <div class="inner"><nav class="nav" id="nav" aria-label="セクション"><ul></ul></nav></div>
+      </div>
+      <div class="win">
+        <p class="cap"><span class="ja">言語</span><span class="en">Language</span></p>
+        <div class="inner">
+          <button class="lang" id="lang" type="button" lang="en" aria-label="Switch to English">EN</button>
+        </div>
+      </div>
+      <p class="uc"><span><span class="ja">工事中</span><span class="en">UNDER CONSTRUCTION</span></span></p>
+      <div class="badges" aria-hidden="true">
+        <span class="b88 b1">ARCH<br>LINUX</span>
+        <span class="b88 b2">KDE<br>PLASMA</span>
+        <span class="b88 b3">日本語<br>OK!</span>
+        <span class="b88 b4">YEEN<br>POWER</span>
+      </div>
+    </aside>
+
+    <main>
+      <section class="win" aria-labelledby="welcome-cap">
+        <h2 class="cap" id="welcome-cap"><span class="ja">ようこそ！</span><span class="en">Welcome!</span></h2>
+        <div class="inner"><p id="intro">内心、自分のことが大嫌い。音楽とかピアノやってる。Linuxはクソめんどくさくない時なら最高。</p></div>
+      </section>
+      <div id="sections"></div>
+    </main>
   </div>
 
-<style>
-.row{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:12px 40px;padding:36px 0;border-top:1px solid var(--rule)}
-.row h2{font-size:15px;font-weight:500;color:var(--mute);margin:3px 0 0;line-height:1.4}
-.item+.item{margin-top:28px}
-.item h3{font-size:20px;font-weight:600;line-height:1.4;margin:0}
-.item p{margin:6px 0 0;color:var(--soft);max-width:36em}
-.meta{color:var(--mute);font-size:14px}
-.cred{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 24px;padding:12px 0;border-bottom:1px solid var(--rule)}
-.cred:first-child{padding-top:0}
-.cred:last-child{border-bottom:0;padding-bottom:0}
-.cred h3{font-size:18px;font-weight:600;line-height:1.45;margin:0}
-.cred p{margin:2px 0 0;color:var(--soft);font-size:15px}
-.body>p{margin:0 0 10px;max-width:36em}
-.about{margin:0}
-.about div{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr);gap:2px 20px;padding:4px 0}
-.about dt{color:var(--mute);font-size:15px;padding-top:2px}
-.about dd{margin:0;max-width:34em}
-@media(max-width:480px){.about div{grid-template-columns:minmax(0,1fr);padding:6px 0}}
-.rel{list-style:none;padding:0;margin:0 0 14px}
-.rel li{padding:3px 0}
-.setup{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:18px 32px;margin:0}
-.setup dt{color:var(--mute);font-size:14px}
-.setup dd{margin:2px 0 0;font:500 17px var(--mono)}
-.links{list-style:none;margin:0;padding:0}
-.links li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:5px 0}
-.ln{font-size:20px;font-weight:600}
-.handle{font-family:var(--mono);color:var(--soft)}
-.copy{background:none;border:1px solid var(--rule);color:var(--mute);border-radius:4px;font:500 13px var(--sans);padding:0 12px;min-height:40px;cursor:pointer}
-.copy:hover{color:var(--ink);border-color:var(--mute)}
-@media(max-width:640px){.row{grid-template-columns:minmax(0,1fr);gap:10px;padding:28px 0}}
-</style>
-  <div id="sections"></div>
-</main>
-
-<style>
-.foot{border-top:1px solid var(--rule);padding:28px 0 56px;margin:0;color:var(--mute);font-size:14px}
-</style>
-<footer class="wrap"><p class="foot" id="foot">© 2026 Axera</p></footer>
+  <footer class="foot">
+    <hr>
+    <span class="ja">推奨解像度 1024×768</span><span class="en">Best viewed at 1024×768</span><br>
+    <p id="foot">© 2026 Axera</p>
+  </footer>
+</div>
 
 <script src="app.js"></script>
 </body>

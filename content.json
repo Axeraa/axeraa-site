@@ -32,8 +32,8 @@
       "en": "Setup"
     },
     "links": {
-      "ja": "リンク",
-      "en": "Elsewhere"
+      "ja": "連絡先",
+      "en": "Contact"
     }
   },
   "about": [
@@ -276,12 +276,12 @@
   ],
   "links": [
     {
-      "name": "Spotify",
-      "url": "https://open.spotify.com/artist/4hV3qdMrtKv8yiDNFiE4Yt",
-      "copy": "Axera",
+      "name": "X (Twitter)",
+      "url": "https://x.com/Axer_aa",
+      "copy": "",
       "note": {
-        "ja": "",
-        "en": ""
+        "ja": "@Axer_aa",
+        "en": "@Axer_aa"
       }
     },
     {
@@ -292,10 +292,32 @@
         "ja": "",
         "en": ""
       }
+    },
+    {
+      "name": "Steam",
+      "url": "https://steamcommunity.com/id/Axeerra/",
+      "copy": "",
+      "note": {
+        "ja": "Axeerra",
+        "en": "Axeerra"
+      }
+    },
+    {
+      "name": "Spotify",
+      "url": "https://open.spotify.com/artist/4hV3qdMrtKv8yiDNFiE4Yt",
+      "copy": "Axera",
+      "note": {
+        "ja": "",
+        "en": ""
+      }
     }
   ],
   "footer": {
     "ja": "© 2026 Axera",
     "en": "© 2026 Axera"
+  },
+  "pgp": {
+    "fingerprint": "9886 097D B733 E900 CA75  9E1E CB3F 856A C8F7 4106",
+    "key": "pgp.asc"
   }
 }

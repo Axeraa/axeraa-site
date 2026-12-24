@@ -3,8 +3,8 @@
   const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const safeUrl = u => { u = String(u || "").trim(); return /^(https?:|mailto:)/i.test(u) ? u : ""; };
   const UI = {
-    ja: { sw:"EN", swLabel:"Switch to English", swLang:"en", copy:"コピー", copied:"コピーした", nav:"セクション", status:{ idea:"アイデア", doing:"進行中", done:"完成" } },
-    en: { sw:"日本語", swLabel:"日本語に切り替え", swLang:"ja", copy:"Copy", copied:"Copied", nav:"Sections", status:{ idea:"Idea", doing:"In progress", done:"Done" } }
+    ja: { sw:"EN", swLabel:"Switch to English", swLang:"en", copy:"コピー", copied:"コピーした", nav:"セクション", pgpKey:"公開鍵をダウンロード", fp:"フィンガープリント", status:{ idea:"アイデア", doing:"進行中", done:"完成" } },
+    en: { sw:"日本語", swLabel:"日本語に切り替え", swLang:"ja", copy:"Copy", copied:"Copied", nav:"Sections", pgpKey:"Download public key", fp:"Fingerprint", status:{ idea:"Idea", doing:"In progress", done:"Done" } }
   };
   const FALLBACK = { defaultLang:"ja", name:"Axera", intro:{ ja:$("#intro").textContent, en:"" }, labels:{}, footer:{ ja:"© 2026 Axera", en:"© 2026 Axera" } };
 
@@ -55,13 +55,19 @@
       return `<li>${u ? `<a class="ln" href="${esc(u)}">${esc(l.name)}</a>` : `<span class="ln">${esc(l.name)}</span>`}${noteHtml}</li>`;
     }).join("");
 
+    // PGP: fingerprint (with a copy button) and a link to the public key file in the site.
+    const P = C.pgp || {}, fpr = String(P.fingerprint || "").replace(/[^0-9a-f]/gi, "").toUpperCase();
+    const keyFile = /^[\w.-]+\.asc$/.test(String(P.key || "")) ? P.key : safeUrl(P.key);
+    const fprShown = fpr.length === 40 ? fpr.match(/.{4}/g).reduce((s, g, i) => s + (i === 5 ? "  " : i ? " " : "") + g, "") : fpr.replace(/(.{4})(?=.)/g, "$1 ");
+    const pgp = fpr ? `<div class="pgp"><p class="ln">PGP</p><p class="meta">${ui.fp}</p><p class="fpr"><code>${esc(fprShown)}</code><button type="button" class="copy" data-copy="${esc(fprShown)}">${ui.copy}</button></p>${keyFile ? `<p><a href="${esc(keyFile)}" download>${ui.pgpKey}</a></p>` : ""}</div>` : "";
+
     $("#sections").innerHTML =
       section("about", L.about, about ? `<dl class="about">${about}</dl>` : "") +
       section("projects", L.projects, projects) +
       section("credentials", L.credentials, creds) +
       section("music", L.music, music) +
       section("setup", L.setup, setup ? `<dl class="setup">${setup}</dl>` : "") +
-      section("links", L.links, links ? `<ul class="links">${links}</ul>` : "");
+      section("links", L.links, (links ? `<ul class="links">${links}</ul>` : "") + pgp);
 
     // Section links at the top, built from whichever sections actually have content.
     const nav = $("#nav");
